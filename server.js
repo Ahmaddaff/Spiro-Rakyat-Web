@@ -550,15 +550,38 @@ app.post('/api/device/heartbeat', async (req, res) => {
   }
 });
 
+const DEVICE_STATUS_FALLBACK_URL =
+  'https://smart-spirometry-web.vercel.app/api/device/status';
+
+async function fallbackDeviceStatus(deviceId) {
+  try {
+    const url = `${DEVICE_STATUS_FALLBACK_URL}?device_id=${encodeURIComponent(deviceId)}`;
+    const response = await fetch(url, { headers: { Accept: 'application/json' } });
+    if (!response.ok) return null;
+    const status = await response.json();
+    return status && status.online ? status : null;
+  } catch (err) {
+    console.error('fallbackDeviceStatus:', err.message);
+    return null;
+  }
+}
+
 app.get('/api/device/status', async (req, res) => {
   const deviceId = String(
     req.query.device_id || req.query.deviceId || 'SPIRO-01'
   ).trim().slice(0, 50);
   try {
-    res.json({
-      deviceId,
-      ...(await db.getDeviceStatus(deviceId, config.device.onlineWindowMs)),
-    });
+    let status = await db.getDeviceStatus(deviceId, config.device.onlineWindowMs);
+
+    // Spiro Rakyat memakai DB memory di Vercel: tiap instance serverless bisa
+    // punya lastSeen berbeda. Kalau instance ini tidak melihat heartbeat,
+    // ambil status dari backend lama yang memakai MySQL bersama.
+    if (!status.online && /spirorakyat/i.test(req.hostname || '')) {
+      const fallback = await fallbackDeviceStatus(deviceId);
+      if (fallback) status = { ...status, ...fallback, fromFallback: true };
+    }
+
+    res.json({ deviceId, ...status });
   } catch (err) {
     fail(res, 500, err.message);
   }

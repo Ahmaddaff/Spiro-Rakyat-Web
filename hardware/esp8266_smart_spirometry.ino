@@ -3,7 +3,7 @@
  * ----------------------------------------------------------------------------
  * Fitur:
  *   1. Heartbeat berkala ke POST /api/device/heartbeat supaya indikator
- *      "Device: ON / OFF" di dashboard selalu mengikuti kondisi perangkat.
+ *      "Device: ON / OFF" di dua dashboard selalu mengikuti kondisi perangkat.
  *   2. Mengukur SEMUA angka sekaligus dalam satu tiupan:
  *      PEF, FVC, FEV1, rasio FEV1/FVC, durasi, dan kurva (volume-time +
  *      flow-volume loop) dari sensor aliran air.
@@ -32,8 +32,15 @@ char ssid[] = "GANTI_DENGAN_NAMA_WIFI_ANDA";
 char pass[] = "GANTI_DENGAN_PASSWORD_WIFI_ANDA";
 
 // ============================ Server Vercel ==================================
+// Data tiupan dikirim ke DUA dashboard: yang lama dan Spiro Rakyat.
+// Heartbeat bergantian supaya ESP8266 tidak menunggu dua HTTPS request
+// berturut-turut tiap 8 detik (jendela online dashboard = 20 detik).
+// Buat sesi pasien di masing-masing dashboard supaya data diterima di dua tempat.
 const char* serverUrl        = "https://smart-spirometry-web.vercel.app/api/data";
+const char* serverUrl2       = "https://spirorakyat.vercel.app/api/data";
 const char* heartbeatUrl     = "https://smart-spirometry-web.vercel.app/api/device/heartbeat";
+const char* heartbeatUrl2    = "https://spirorakyat.vercel.app/api/device/heartbeat";
+const bool  KIRIM_KE_SPIRORAKYAT = true;
 const char* DEVICE_ID        = "SPIRO-01";
 
 // ============================ Konfigurasi Pin ================================
@@ -267,10 +274,22 @@ void sendDataToWeb(float pressure, String status, float fvc = 0.0, float fev1 = 
                        ",\"duration_ms\":" + String(durationMs) +
                        ",\"samples\":" + buildSamplesJson() + "}";
   postJson(serverUrl, jsonPayload);
+  if (KIRIM_KE_SPIRORAKYAT) postJson(serverUrl2, jsonPayload);
 }
 
 void sendHeartbeat() {
-  postJson(heartbeatUrl, "{\"device_id\":\"" + String(DEVICE_ID) + "\"}");
+  String payload = "{\"device_id\":\"" + String(DEVICE_ID) + "\"}";
+  static bool giliranSpirorakyat = false;
+
+  // Kirim bergantian: heartbeat lama -> Spiro Rakyat -> lama -> ...
+  // Dua request tiap 8 detik berisiko melewati batas 20 detik bila Vercel lambat.
+  if (!KIRIM_KE_SPIRORAKYAT) {
+    postJson(heartbeatUrl, payload);
+    return;
+  }
+
+  postJson(giliranSpirorakyat ? heartbeatUrl2 : heartbeatUrl, payload);
+  giliranSpirorakyat = !giliranSpirorakyat;
 }
 
 // ============================================================================
