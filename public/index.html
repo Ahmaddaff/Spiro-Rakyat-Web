@@ -7,16 +7,13 @@
   /* Terapkan tema sebelum paint pertama supaya tidak berkedip */
   (function () {
     try {
-      var t = localStorage.getItem('spirometry-tema');
-      if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-        t = 'light';
-      }
-      if (t === 'light') document.documentElement.classList.add('light');
+      /* Tema tetap terang; satu-satunya mode yang dipakai. */
+      document.documentElement.classList.add('light');
     } catch (e) {}
   })();
 </script>
-<title>Smart Spirometry · Dashboard</title>
-<link rel="icon" type="image/png" href="/logo-spirometry.png">
+<title>Spiro Rakyat · Dashboard</title>
+<link rel="icon" type="image/png" href="/spiro-rakyat-mark.png">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
@@ -41,6 +38,8 @@
           'accent-ink': 'var(--c-accent-ink)',
           'accent-soft': 'var(--c-accent-soft)',
           'accent-line': 'var(--c-accent-line)',
+          primary: 'var(--c-primary)',
+          'primary-ink': 'var(--c-primary-ink)',
         },
         fontFamily: {
           sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
@@ -60,44 +59,48 @@
      ══════════════════════════════════════════════════════════════ */
   html {
     color-scheme: dark;
-    --c-app:          #0E131F;  /* Deep Navy          */
-    --c-card:         #1E2640;  /* Slate Navy         */
-    --c-elev:         #242E4E;  /* kartu dalam        */
-    --c-elev2:        #1A2340;  /* input / well       */
-    --c-ink:          #F8FAFC;  /* teks utama         */
-    --c-ink2:         #CBD5E1;  /* teks kuat sekunder */
-    --c-sub:          #94A3B8;  /* label / keterangan */
-    --c-sub2:         #8F9DB8;  /* teks paling redup  (>=4.5:1) */
-    --c-line:         #2A3554;  /* border & grid      */
-    --c-accent:       #00D4B2;  /* Medical Teal       */
-    --c-accent2:      #22E0A1;
-    --c-accent-ink:   #062B26;
-    --c-accent-soft:  rgba(0, 212, 178, .16);
-    --c-accent-line:  rgba(0, 212, 178, .32);
-    --c-overlay:      rgba(10, 14, 24, .82);
-    --c-grid:         rgba(42, 53, 84, .85);
-    --c-shadow:       0 1px 2px rgba(0,0,0,.35), 0 14px 34px -14px rgba(0,0,0,.55);
+    --c-app:          #071C36;  /* Deep Navy          */
+    --c-card:         #102F55;  /* Midnight Navy      */
+    --c-elev:         #153A66;  /* kartu dalam        */
+    --c-elev2:        #0D2A4D;  /* input / well       */
+    --c-ink:          #F5F9FC;  /* teks utama         */
+    --c-ink2:         #D7E5F2;  /* teks kuat sekunder */
+    --c-sub:          #9CB4CC;  /* label / keterangan */
+    --c-sub2:         #93A9C0;  /* teks paling redup  (>=4.5:1) */
+    --c-line:         #234568;  /* border & grid      */
+    --c-accent:       #00B4D8;  /* Electronic Cyan    */
+    --c-accent2:      #2ECC71;  /* Leaf Green         */
+    --c-accent-ink:   #041A2E;
+    --c-accent-soft:  rgba(0, 180, 216, .18);
+    --c-accent-line:  rgba(0, 180, 216, .38);
+    --c-primary:      #2ECC71;  /* CTA / aksi utama   */
+    --c-primary-ink:  #041A2E;
+    --c-overlay:      rgba(7, 28, 54, .86);
+    --c-grid:         rgba(35, 69, 104, .85);
+    --c-shadow:       0 1px 2px rgba(4,14,28,.38), 0 14px 34px -14px rgba(4,14,28,.58);
   }
 
   html.light {
     color-scheme: light;
-    --c-app:          #F5FAFA;  /* Clinical Tinted White */
+    --c-app:          #F5F8FA;  /* Sophisticated Tech Gray-Blue */
     --c-card:         #FFFFFF;
-    --c-elev:         #F1F7F7;
-    --c-elev2:        #F7FBFB;
-    --c-ink:          #14313A;  /* Deep Dark Teal      */
-    --c-ink2:         #26424B;
-    --c-sub:          #5A7184;  /* Muted Navy Gray     */
-    --c-sub2:         #526A7D;  /* teks paling redup  (>=4.5:1) */
-    --c-line:         #E2E8F0;
-    --c-accent:       #0E7C86;  /* Solid Trust Teal    */
-    --c-accent2:      #0C7676;  /* ujung gradient (>=4.5:1 vs bg & teks logo) */
-    --c-accent-ink:   #FFFFFF;
-    --c-accent-soft:  rgba(14, 124, 134, .14);
-    --c-accent-line:  rgba(14, 124, 134, .30);
-    --c-overlay:      rgba(20, 49, 58, .38);
-    --c-grid:         rgba(226, 232, 240, 1);
-    --c-shadow:       0 1px 2px rgba(16,49,58,.05), 0 12px 30px -16px rgba(16,49,58,.22);
+    --c-elev:         #EEF4F8;
+    --c-elev2:        #FAFCFD;
+    --c-ink:          #0B2545;  /* Deep Navy           */
+    --c-ink2:         #35506F;
+    --c-sub:          #5B7391;  /* Muted Navy Gray     */
+    --c-sub2:         #54708E;  /* teks paling redup   */
+    --c-line:         #E1EAF1;
+    --c-accent:       #00B4D8;  /* Electronic Cyan     */
+    --c-accent2:      #2ECC71;  /* Leaf Green          */
+    --c-accent-ink:   #041A2E;
+    --c-accent-soft:  rgba(0, 180, 216, .12);
+    --c-accent-line:  rgba(0, 180, 216, .30);
+    --c-primary:      #2ECC71;  /* CTA / aksi utama    */
+    --c-primary-ink:  #041A2E;
+    --c-overlay:      rgba(11, 37, 69, .38);
+    --c-grid:         #E1EAF1;
+    --c-shadow:       0 1px 2px rgba(11,37,69,.05), 0 12px 30px -16px rgba(11,37,69,.20);
   }
 
   body {
@@ -116,12 +119,12 @@
 
   /* ── Zona (badge besar) ───────────────────────────────────── */
   .zone { border-width: 1px; transition: all .25s ease; }
-  .zone-hijau    { background: rgba(16,185,129,.13); color:#34D399; border-color: rgba(16,185,129,.45); box-shadow: 0 0 22px rgba(16,185,129,.12); }
+  .zone-hijau    { background: rgba(46,204,113,.13); color:#2ECC71; border-color: rgba(46,204,113,.45); box-shadow: 0 0 22px rgba(46,204,113,.12); }
   .zone-kuning   { background: rgba(245,158,11,.13); color:#FBBF24; border-color: rgba(245,158,11,.45); box-shadow: 0 0 22px rgba(245,158,11,.12); }
   .zone-merah    { background: rgba(244,63,94,.13);  color:#FB7185; border-color: rgba(244,63,94,.45);  box-shadow: 0 0 22px rgba(244,63,94,.12); }
   .zone-menunggu { background: var(--c-elev); color: var(--c-sub); border-color: var(--c-line); box-shadow: none; }
 
-  html.light .zone-hijau    { background:#E7F7F1; color:#0B6B4F; border-color:#B7E4D2; box-shadow: 0 0 18px rgba(16,185,129,.10); }
+  html.light .zone-hijau    { background:#EAF9F0; color:#1B8F4D; border-color:#C8EED8; box-shadow: 0 0 18px rgba(46,204,113,.10); }
   html.light .zone-kuning   { background:#FEF6E7; color:#92400E; border-color:#F3D9A6; box-shadow: 0 0 18px rgba(245,158,11,.10); }
   html.light .zone-merah    { background:#FDECEF; color:#9F1239; border-color:#F3C4CF; box-shadow: 0 0 18px rgba(244,63,94,.10); }
 
@@ -135,7 +138,7 @@
   }
   .legend-item.aktif { font-weight: 700; }
   .legend-dot { width: .6rem; height: .6rem; border-radius: 9999px; flex: none; }
-  .legend-dot.hijau  { background: #10B981; }
+  .legend-dot.hijau  { background: #2ECC71; }
   .legend-dot.kuning { background: #F59E0B; }
   .legend-dot.merah  { background: #F43F5E; }
   .legend-penanda {
@@ -145,10 +148,10 @@
   }
   .legend-item.aktif .legend-penanda { display: inline-flex; }
   /* Baris aktif memakai warna zona yang sama dengan badge utama. */
-  .legend-item.zone-hijau { background: rgba(16,185,129,.13); color: #34D399; border-color: rgba(16,185,129,.45); box-shadow: none; }
+  .legend-item.zone-hijau { background: rgba(46,204,113,.13); color: #2ECC71; border-color: rgba(46,204,113,.45); box-shadow: none; }
   .legend-item.zone-kuning { background: rgba(245,158,11,.13); color: #FBBF24; border-color: rgba(245,158,11,.45); box-shadow: none; }
   .legend-item.zone-merah { background: rgba(244,63,94,.13); color: #FB7185; border-color: rgba(244,63,94,.45); box-shadow: none; }
-  html.light .legend-item.zone-hijau { background: #E7F7F1; color: #0B6B4F; border-color: #B7E4D2; }
+  html.light .legend-item.zone-hijau { background: #EAF9F0; color: #1B8F4D; border-color: #C8EED8; }
   html.light .legend-item.zone-kuning { background: #FEF6E7; color: #92400E; border-color: #F3D9A6; }
   html.light .legend-item.zone-merah { background: #FDECEF; color: #9F1239; border-color: #F3C4CF; }
   .legend-item.zone-hijau .text-sub,
@@ -247,21 +250,21 @@
   /* ── Chip status ──────────────────────────────────────────── */
   .chip { display:inline-flex; align-items:center; gap:.35rem; padding:.28rem .65rem; border-radius:9999px; font-size:.75rem; font-weight:700; letter-spacing:.01em; }
 
-  .device-on  { background: rgba(16,185,129,.15); color:#34D399; border:1px solid rgba(16,185,129,.40); }
+  .device-on  { background: rgba(46,204,113,.15); color:#2ECC71; border:1px solid rgba(46,204,113,.40); }
   .device-off { background: var(--c-elev2); color: var(--c-sub); border:1px solid var(--c-line); }
-  html.light .device-on { background:#E7F7F1; color:#0B6B4F; border-color:#B7E4D2; }
+  html.light .device-on { background:#EAF9F0; color:#1B8F4D; border-color:#C8EED8; }
   .device-dot { width:.45rem; height:.45rem; border-radius:9999px; background:currentColor; flex:none; }
-  .device-dot.live { box-shadow:0 0 0 3px rgba(16,185,129,.16); }
+  .device-dot.live { box-shadow:0 0 0 3px rgba(46,204,113,.16); }
 
-  .sev-Normal       { background: rgba(16,185,129,.15); color:#34D399; border:1px solid rgba(16,185,129,.40); }
-  .sev-Ringan       { background: rgba(56,189,248,.15); color:#38BDF8; border:1px solid rgba(56,189,248,.40); }
+  .sev-Normal       { background: rgba(46,204,113,.15); color:#2ECC71; border:1px solid rgba(46,204,113,.40); }
+  .sev-Ringan       { background: rgba(0,180,216,.15); color:#35C6E6; border:1px solid rgba(0,180,216,.40); }
   .sev-Sedang       { background: rgba(245,158,11,.15); color:#FBBF24; border:1px solid rgba(245,158,11,.40); }
   .sev-Berat        { background: rgba(244,63,94,.15);  color:#FB7185; border:1px solid rgba(244,63,94,.40); }
   .sev-Sangat-Berat { background: rgba(190,18,60,.20);  color:#FDA4AF; border:1px solid rgba(190,18,60,.50); }
 
-  .pat-Normal      { background: rgba(16,185,129,.15);  color:#34D399; border:1px solid rgba(16,185,129,.40); }
+  .pat-Normal      { background: rgba(46,204,113,.15);  color:#2ECC71; border:1px solid rgba(46,204,113,.40); }
   .pat-Obstruktif  { background: rgba(245,158,11,.15);  color:#FBBF24; border:1px solid rgba(245,158,11,.40); }
-  .pat-Restriktif  { background: rgba(56,189,248,.15);  color:#38BDF8; border:1px solid rgba(56,189,248,.40); }
+  .pat-Restriktif  { background: rgba(0,180,216,.15);  color:#35C6E6; border:1px solid rgba(0,180,216,.40); }
   .pat-Campuran    { background: rgba(167,139,250,.15); color:#C4B5FD; border:1px solid rgba(167,139,250,.40); }
   .pat-NA          { background: var(--c-elev); color: var(--c-sub); border:1px solid var(--c-line); }
 
@@ -269,14 +272,14 @@
   .lik-Sedang { background: rgba(245,158,11,.15); color:#FBBF24; border:1px solid rgba(245,158,11,.40); }
   .lik-Rendah { background: var(--c-elev); color: var(--c-sub); border:1px solid var(--c-line); }
 
-  html.light .sev-Normal       { background:#E7F7F1; color:#0B6B4F; border-color:#B7E4D2; }
-  html.light .sev-Ringan       { background:#E6F3FB; color:#075985; border-color:#BEE0F2; }
+  html.light .sev-Normal       { background:#EAF9F0; color:#1B8F4D; border-color:#C8EED8; }
+  html.light .sev-Ringan       { background:#E8F8FC; color:#007C99; border-color:#C4E9F4; }
   html.light .sev-Sedang       { background:#FEF6E7; color:#92400E; border-color:#F3D9A6; }
   html.light .sev-Berat        { background:#FDECEF; color:#9F1239; border-color:#F3C4CF; }
   html.light .sev-Sangat-Berat { background:#FCE7EA; color:#881337; border-color:#F0B7C2; }
-  html.light .pat-Normal       { background:#E7F7F1; color:#0B6B4F; border-color:#B7E4D2; }
+  html.light .pat-Normal       { background:#EAF9F0; color:#1B8F4D; border-color:#C8EED8; }
   html.light .pat-Obstruktif   { background:#FEF6E7; color:#92400E; border-color:#F3D9A6; }
-  html.light .pat-Restriktif   { background:#E6F3FB; color:#075985; border-color:#BEE0F2; }
+  html.light .pat-Restriktif   { background:#E8F8FC; color:#007C99; border-color:#C4E9F4; }
   html.light .pat-Campuran     { background:#F1ECFE; color:#5B21B6; border-color:#D9CCFB; }
   html.light .lik-Tinggi       { background:#FDECEF; color:#9F1239; border-color:#F3C4CF; }
   html.light .lik-Sedang       { background:#FEF6E7; color:#92400E; border-color:#F3D9A6; }
@@ -328,19 +331,19 @@
   .theme-toggle:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
 
   /* ── Penyesuaian warna status Tailwind pada mode terang ───── */
-  html.light .text-emerald-400 { color:#0B6B4F; }
-  html.light .text-emerald-300 { color:#0B6B4F; }
+  html.light .text-emerald-400 { color:#1B8F4D; }
+  html.light .text-emerald-300 { color:#1B8F4D; }
   html.light .text-amber-400   { color:#92400E; }
   html.light .text-amber-300   { color:#92400E; }
   html.light .text-rose-400    { color:#9F1239; }
   html.light .text-rose-300    { color:#9F1239; }
-  html.light .text-sky-400     { color:#075985; }
+  html.light .text-sky-400     { color:#007C99; }
   html.light .text-violet-300  { color:#5B21B6; }
   html.light .text-violet-400  { color:#5B21B6; }
 
   /* Latar transparan status perlu dinaikkan sedikit di mode terang */
   html.light .bg-rose-500\/10    { background: rgba(244,63,94,.07); }
-  html.light .bg-emerald-500\/10 { background: rgba(16,185,129,.08); }
+  html.light .bg-emerald-500\/10 { background: rgba(46,204,113,.08); }
   html.light .bg-amber-500\/10   { background: rgba(245,158,11,.09); }
   html.light .bg-violet-500\/10  { background: rgba(139,92,246,.08); }
 
@@ -418,16 +421,16 @@
      TEMPLATE LAPORAN "DIAGNOSA"
      Mengikuti template Cream Simple Modern Business Studio:
      judul besar, blok identitas, kotak nama pasien, dan footer
-     berisi ketentuan + kontak. Palet: aksen #6C9285 di atas
-     latar krem #FEFDF8.
+     berisi ketentuan + kontak. Palet: aksen navy #0B2545 di atas
+     latar putih #FFFFFF.
      ══════════════════════════════════════════════════════════════ */
   .tmpl {
-    --tmpl-accent: #6C9285;
-    --tmpl-accent-dark: #55796D;
-    --tmpl-bg: #FEFDF8;
-    --tmpl-ink: #24352F;
-    --tmpl-muted: #7C9189;
-    --tmpl-rule: #D9E2DC;
+    --tmpl-accent: #0B2545;
+    --tmpl-accent-dark: #071A33;
+    --tmpl-bg: #FFFFFF;
+    --tmpl-ink: #0B2545;
+    --tmpl-muted: #5B7391;
+    --tmpl-rule: #E1EAF1;
   }
 
   /* ── Kop halaman: judul kiri, logo + kotak nama kanan ── */
@@ -564,7 +567,7 @@
   }
   .tmpl-kontak a { color: inherit; text-decoration: none; }
 
-  /* Header utama memakai mekanisme navigasi website about-us BreatheSync:
+  /* Header utama memakai mekanisme navigasi website about-us Spiro Rakyat:
      bar penuh, latar kaca buram, identitas kiri, aksi kanan. */
   .app-header {
     position: sticky;
@@ -582,7 +585,7 @@
     box-shadow: 0 10px 30px -20px rgba(0, 0, 0, .7);
   }
   html.light .app-header.menempel {
-    box-shadow: 0 10px 26px -18px rgba(16, 49, 58, .3);
+    box-shadow: 0 10px 26px -18px rgba(15, 35, 59, .3);
   }
   .app-nav-inner {
     max-width: 80rem; /* max-w-7xl */
@@ -608,7 +611,7 @@
     white-space: nowrap;
   }
   /* Tombol mengikuti bahasa visual about-us: abu-border untuk sekunder,
-     hijau padat untuk aksi utama. */
+     biru padat untuk aksi utama. */
   .app-nav-btn {
     display: inline-flex;
     align-items: center;
@@ -626,13 +629,13 @@
   }
   .app-nav-btn:hover { color: var(--c-accent); border-color: var(--c-accent-line); }
   .app-nav-btn.utama {
-    background: var(--c-accent);
-    color: var(--c-accent-ink);
-    border-color: var(--c-accent);
+    background: var(--c-primary);
+    color: var(--c-primary-ink);
+    border-color: var(--c-primary);
     font-size: .8125rem;
     font-weight: 800;
   }
-  .app-nav-btn.utama:hover { opacity: .9; color: var(--c-accent-ink); }
+  .app-nav-btn.utama:hover { opacity: .9; color: var(--c-primary-ink); }
   .app-nav-btn.bahaya { color: #FB7185; border-color: rgba(251,113,133,.35); }
   .app-nav-btn.bahaya:hover { color: #FDA4AF; border-color: rgba(251,113,133,.6); }
   .app-nav-btn.peringatan { color: #FBBF24; border-color: rgba(251,191,36,.35); }
@@ -670,7 +673,7 @@
   }
   .footer-watermark span { display: block; flex: 0 0 auto; }
   html.light .footer-watermark {
-    color: rgba(14, 124, 134, .18);
+    color: rgba(0, 180, 216, .18);
     -webkit-text-stroke: 0;
   }
   .footer-watermark-line {
@@ -837,9 +840,9 @@
     @page { size: A4; margin: 14mm 14mm 12mm; }
     html {
       --c-app: #FFFFFF; --c-card: #FFFFFF; --c-elev: #FFFFFF; --c-elev2: #FFFFFF;
-      --c-ink: #24352F; --c-ink2: #2F443D; --c-sub: #556B63; --c-sub2: #556B63;
-      --c-line: #D9E2DC; --c-accent: #6C9285; --c-accent-soft: #EEF4F0;
-      --c-accent-line: #B9CEC4; --c-accent-ink: #FFFFFF; --c-shadow: none;
+      --c-ink: #0B2545; --c-ink2: #35506F; --c-sub: #5B7391; --c-sub2: #5B7391;
+      --c-line: #E1EAF1; --c-accent: #0B2545; --c-accent-soft: #EFF7FA;
+      --c-accent-line: #C4E9F4; --c-accent-ink: #FFFFFF; --c-shadow: none;
     }
     body { background: #FFFFFF !important; }
     * { box-shadow: none !important; text-shadow: none !important; }
@@ -865,12 +868,12 @@
     .kop-laporan {
       display: block !important;
       position: relative !important;
-      color: #24352F !important;
-      background: #FEFDF8 !important;
+      color: #0B2545 !important;
+      background: #FFFFFF !important;
       border-radius: 6px;
       padding: 18px 26px 14px;
       margin: 0 0 12px !important;
-      border: 1px solid #E8EDE9;
+      border: 1px solid #E1EAF1;
       break-inside: avoid;
       page-break-inside: avoid;
       font-family: "Plus Jakarta Sans", Inter, sans-serif !important;
@@ -890,8 +893,8 @@
     .kaki-laporan {
       display: block !important;
       color: #000000 !important;
-      background: #FEFDF8 !important;
-      border: 1px solid #E8EDE9;
+      background: #FFFFFF !important;
+      border: 1px solid #E1EAF1;
       border-radius: 6px;
       padding: 16px 22px 18px;
       margin-top: 12px;
@@ -909,7 +912,7 @@
     .ringkas-cetak {
       display: block !important;
       background: #FFFFFF;
-      border: 1px solid #E8EDE9;
+      border: 1px solid #E1EAF1;
       border-radius: 6px;
       padding: 18px 22px 16px;
       font-family: "Times New Roman", Times, serif !important;
@@ -934,7 +937,7 @@
       margin-bottom: 16px;
     }
     .rc-angka > div {
-      border: 1px solid #B9C9C1;
+      border: 1px solid #DCE7EF;
       border-radius: 6px;
       padding: 10px 12px;
       background: #FBFBF7;
@@ -977,7 +980,7 @@
     }
     /* Blok kecil dijaga utuh; seksi panjang boleh mengalir ke halaman berikut. */
     .rc-blok {
-      border: 1px solid #D5DED8;
+      border: 1px solid #E1EAF1;
       border-radius: 4px;
       padding: 8px 11px;
       margin-top: 6px;
@@ -1001,8 +1004,8 @@
     .rc-note {
       margin-top: 8px;
       padding: 8px 10px;
-      background: #F7F7F2;
-      border-left: 3px solid #6C9285;
+      background: #FFFFFF;
+      border-left: 3px solid #0B2545;
       border-radius: 4px;
       font-size: 11px;
       line-height: 1.5;
@@ -1011,8 +1014,8 @@
     }
     .rc-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px 12px; }
     .rc-kesimpulan {
-      background: #F7F7F2;
-      border-left: 3px solid #6C9285;
+      background: #FFFFFF;
+      border-left: 3px solid #0B2545;
       border-radius: 4px;
       padding: 10px 12px;
       font-size: 12px;
@@ -1226,7 +1229,7 @@
 
       <p id="modal-error" class="text-[12px] text-rose-400 hidden"></p>
 
-      <button type="submit" id="btn-submit-pasien" class="w-full mt-2 bg-accent hover:brightness-110 text-accent-ink font-bold py-2.5 rounded-xl transition-all shadow-md">
+      <button type="submit" id="btn-submit-pasien" class="w-full mt-2 bg-primary hover:brightness-110 text-primary-ink font-bold py-2.5 rounded-xl transition-all shadow-md">
         Mulai Sesi Pengujian
       </button>
     </form>
@@ -1284,7 +1287,7 @@
         </div>
       </div>
       <p id="akun-error" class="text-[12px] text-rose-400 hidden"></p>
-      <button type="submit" id="btn-submit-akun" class="w-full bg-accent hover:brightness-110 text-accent-ink font-bold py-2.5 rounded-xl transition-all shadow-md">Buat Akun</button>
+      <button type="submit" id="btn-submit-akun" class="w-full bg-primary hover:brightness-110 text-primary-ink font-bold py-2.5 rounded-xl transition-all shadow-md">Buat Akun</button>
     </form>
   </div>
 </div>
@@ -1305,18 +1308,18 @@
         <input required type="password" id="masuk-password" maxlength="128" class="w-full bg-elev2 border border-line rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent">
       </div>
       <p id="masuk-error" class="text-[12px] text-rose-400 hidden"></p>
-      <button type="submit" id="btn-submit-masuk" class="w-full bg-accent hover:brightness-110 text-accent-ink font-bold py-2.5 rounded-xl transition-all shadow-md">Masuk</button>
+      <button type="submit" id="btn-submit-masuk" class="w-full bg-primary hover:brightness-110 text-primary-ink font-bold py-2.5 rounded-xl transition-all shadow-md">Masuk</button>
     </form>
   </div>
 </div>
 
 <!-- ══════════════ APLIKASI ══════════════ -->
   <!-- Header: mekanisme nav about-us (bar penuh + latar kaca buram) dengan
-       identitas "Smart Spirometry" seperti tampilan awal dashboard. -->
+       identitas "Spiro Rakyat" seperti tampilan awal dashboard. -->
   <nav class="no-print app-header" aria-label="Navigasi utama dashboard">
     <div class="app-nav-inner">
-      <a href="#utama" class="flex items-center shrink-0" aria-label="Smart Spirometry — beranda dashboard">
-        <h1 class="app-nav-judul bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">Smart Spirometry</h1>
+      <a href="#utama" class="flex items-center shrink-0" aria-label="Spiro Rakyat — beranda dashboard">
+        <h1 class="app-nav-judul bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">Spiro Rakyat</h1>
       </a>
 
       <div class="app-nav-spacer" aria-hidden="true"></div>
@@ -1325,17 +1328,10 @@
         <span id="pill-device" class="chip device-off hidden sm:inline-flex" aria-label="Status perangkat: OFF"><span class="device-dot"></span>Perangkat: OFF</span>
         <button onclick="resetSesi()" class="app-nav-btn bahaya hidden sm:inline-flex">Reset Data</button>
         <button onclick="akhiriSesi()" class="app-nav-btn peringatan hidden sm:inline-flex">Akhiri Sesi</button>
-        <button onclick="bukaModalAkun()" class="app-nav-btn akun-tamu hidden sm:inline-flex">Buat akun</button>
-        <button onclick="bukaModalMasuk()" class="app-nav-btn akun-tamu hidden sm:inline-flex">Masuk</button>
         <span id="chip-akun" class="chip device-on akun-sudah hidden sm:inline-flex"></span>
         <button onclick="keluarAkun()" class="app-nav-btn akun-sudah hidden sm:inline-flex">Keluar</button>
-        <button onclick="bukaModal()" class="app-nav-btn utama">+ Pasien Baru</button>
         <button id="mobile-menu-toggle" type="button" class="app-nav-btn lg:hidden"
                 aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMenu()">Menu</button>
-        <button id="btn-tema" class="theme-toggle" onclick="toggleTema()" role="switch" aria-checked="false"
-                aria-label="Aktifkan mode terang" title="Mode terang">
-          <span id="ikon-tema" aria-hidden="true">🌙</span>
-        </button>
       </div>
     </div>
 
@@ -1345,8 +1341,6 @@
           <span id="pill-device-mobile" class="chip device-off justify-center" aria-label="Status perangkat: OFF"><span class="device-dot"></span>Perangkat: OFF</span>
           <button onclick="resetSesi()" class="app-nav-btn bahaya justify-center">Reset Data</button>
           <button onclick="akhiriSesi()" class="app-nav-btn peringatan justify-center">Akhiri Sesi</button>
-          <button onclick="bukaModalAkun()" class="app-nav-btn akun-tamu justify-center">Buat akun</button>
-          <button onclick="bukaModalMasuk()" class="app-nav-btn akun-tamu justify-center">Masuk</button>
           <button onclick="keluarAkun()" class="app-nav-btn akun-sudah justify-center">Keluar</button>
         </div>
       </div>
@@ -1604,15 +1598,15 @@
   <section id="kaki-laporan" class="kaki-laporan tmpl" aria-hidden="true"></section>
 
   <footer class="no-print footer-bs">
-    <div class="footer-watermark" aria-hidden="true"><span>B</span><span>R</span><span>E</span><span>A</span><span>T</span><span>H</span><span>E</span><span>S</span><span>Y</span><span>N</span><span>C</span></div>
+    <div class="footer-watermark" aria-hidden="true"><span>S</span><span>P</span><span>I</span><span>R</span><span>O</span><span>R</span><span>A</span><span>K</span><span>Y</span><span>A</span><span>T</span></div>
     <div class="footer-watermark-line" aria-hidden="true"></div>
     <div class="footer-grid">
       <div class="footer-brand">
-        <img src="/breathesync-logo-wide.png?v=2" alt="BreatheSync" class="footer-logo">
-        <p class="footer-desc footer-kredit">Dikembangkan oleh Tim BreatheSync</p>
+        <img src="/spiro-rakyat-logo-wide.png?v=3" alt="Spiro Rakyat" class="footer-logo">
+        <p class="footer-desc footer-kredit">Dikembangkan oleh Tim Spiro Rakyat</p>
         <p class="footer-desc footer-platform">
-          Smart Spirometry adalah platform pemantauan fungsi paru dan peak flow berbasis IoT yang dikembangkan
-          Tim BreatheSync, dengan dukungan infrastruktur database Cloud Aiven serta integrasi multi-model AI:
+          Spiro Rakyat adalah platform pemantauan fungsi paru dan peak flow berbasis IoT yang dikembangkan
+          Tim Spiro Rakyat, dengan dukungan infrastruktur database Cloud Aiven serta integrasi multi-model AI:
           GLM-4.5-Flash (utama), MiniMax M3.1 Flash (backup 1), dan Gemini 3.8 Flash (backup 2).
         </p>
         <p class="footer-note"><span aria-hidden="true"></span>Sistem ini bukan pengganti diagnosis medis</p>
@@ -1622,13 +1616,13 @@
         <h3>Terhubung</h3>
         <p class="footer-institusi">Universitas Amikom Purwokerto</p>
         <div class="footer-social">
-          <a class="footer-sosial-link" href="tel:+62895421169504" aria-label="Telepon BreatheSync" title="+62895421169504">
+          <a class="footer-sosial-link" href="tel:+62895421169504" aria-label="Telepon Spiro Rakyat" title="+62895421169504">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>          </a>
-          <a class="footer-sosial-link" href="mailto:breathesync@gmail.com" aria-label="Email BreatheSync" title="breathesync@gmail.com">
+          <a class="footer-sosial-link" href="mailto:spiro.rakyat@gmail.com" aria-label="Email Spiro Rakyat" title="spiro.rakyat@gmail.com">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>          </a>
           <a class="footer-sosial-link" href="https://breathesync-uji-tiup.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Website uji tiupan tanpa alat" title="Uji dashboard tanpa alat fisik">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h8"/></svg>          </a>
-          <a class="footer-sosial-link" href="https://profilesmartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Tentang Tim BreatheSync dan Smart Spirometry" title="Tentang Tim BreatheSync dan Smart Spirometry">
+          <a class="footer-sosial-link" href="https://profilesmartspirometry.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Tentang Tim Spiro Rakyat" title="Tentang Tim Spiro Rakyat">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>          </a>
         </div>
         <p class="footer-kontak-teks">
@@ -1646,7 +1640,7 @@
     </div>
 
     <div class="footer-bottom">
-      <p>© 2026 Tim BreatheSync. All rights reserved.</p>
+      <p>© 2026 Tim Spiro Rakyat. All rights reserved.</p>
     </div>
   </footer>
 </div>
@@ -1674,22 +1668,22 @@ const state = {
 const el = (id) => document.getElementById(id);
 
 /* ───────────────── Kop laporan PDF ─────────────────
-   Identitas resmi BreatheSync, mengikuti template kop laporan. */
+   Identitas resmi Spiro Rakyat, mengikuti template kop laporan. */
 const IDENTITAS_LAPORAN = {
-  institusi: 'BreatheSync',
-  unit: 'Smart Spirometry',
+  institusi: 'Spiro Rakyat',
+  unit: 'Spiro Rakyat',
   alamat: 'Universitas Amikom Purwokerto',
   telepon: '+62895421169504',
-  email: 'breathesync@gmail.com',
+  email: 'spiro.rakyat@gmail.com',
   website: 'profilesmartspirometry.vercel.app',
-  logo: '/breathesync-logo.png',
-  logoWide: '/breathesync-logo-wide.png',
-  logo2: '/logo-spirometry.png',
+  logo: '/spiro-rakyat-logo.png',
+  logoWide: '/spiro-rakyat-logo-wide.png',
+  logo2: '/spiro-rakyat-mark.png',
 };
 
 /* ───────────────── Tema (gelap / terang) ───────────────── */
 
-const TEMA_KEY = 'spirometry-tema';
+const TEMA_KEY = 'spirometry-tema-v2';
 
 function temaAktif() {
   return document.documentElement.classList.contains('light') ? 'light' : 'dark';
@@ -1742,14 +1736,9 @@ function perbaruiHeader() {
 window.addEventListener('scroll', perbaruiHeader, { passive: true });
 window.addEventListener('load', perbaruiHeader);
 
-/** Preferensi tersimpan, atau ikuti setelan sistem bila belum pernah memilih. */
+/** Dashboard memakai satu mode saja: terang. */
 function temaAwal() {
-  let tersimpan = null;
-  try { tersimpan = localStorage.getItem(TEMA_KEY); } catch (e) { /* abaikan */ }
-  if (tersimpan === 'light' || tersimpan === 'dark') return tersimpan;
-  return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
-    ? 'light'
-    : 'dark';
+  return 'light';
 }
 
 /* ───────────────── Modal ───────────────── */
@@ -2292,14 +2281,14 @@ function warnaTema() {
   const cs = getComputedStyle(document.documentElement);
   const v = (name, fallback) => (cs.getPropertyValue(name) || '').trim() || fallback;
   return {
-    accent: v('--c-accent', '#00D4B2'),
-    accentSoft: v('--c-accent-soft', 'rgba(0,212,178,.10)'),
-    line: v('--c-line', '#2A3554'),
-    grid: v('--c-grid', 'rgba(42,53,84,.85)'),
-    ink: v('--c-ink', '#F8FAFC'),
-    sub: v('--c-sub', '#94A3B8'),
-    card: v('--c-card', '#1E2640'),
-    elev2: v('--c-elev2', '#1A2340'),
+    accent: v('--c-accent', '#00B4D8'),
+    accentSoft: v('--c-accent-soft', 'rgba(0,180,216,.12)'),
+    line: v('--c-line', '#E1EAF1'),
+    grid: v('--c-grid', '#E1EAF1'),
+    ink: v('--c-ink', '#0B2545'),
+    sub: v('--c-sub', '#5B7391'),
+    card: v('--c-card', '#FFFFFF'),
+    elev2: v('--c-elev2', '#FAFCFD'),
   };
 }
 
@@ -2408,7 +2397,7 @@ function warnaTitikZona(attempts) {
     const key = a.zoneKey;
     if (key === 'merah') return '#FB7185';
     if (key === 'kuning') return '#FBBF24';
-    if (key === 'hijau') return '#34D399';
+    if (key === 'hijau') return '#2ECC71';
     return warnaTema().accent;
   });
 }
@@ -2466,7 +2455,7 @@ function renderChart(attempts, target) {
 
 let chartVolume = null;
 let chartFlow = null;
-const WARNA_KURVA = ['#34D399', '#60A5FA', '#FBBF24', '#FB7185', '#C084FC', '#F472B6'];
+const WARNA_KURVA = ['#2ECC71', '#00B4D8', '#F5B942', '#F26D7D', '#8B7FD4', '#E76FA8'];
 
 function initSpirogramCharts() {
   const c = warnaTema();
@@ -2657,15 +2646,15 @@ function renderKopLaporan(data) {
       <div>
         <h1 class="tmpl-judul">DIAGNOSA</h1>
         <p class="tmpl-subjudul">
-          Smart Spirometry<br>
+          Spiro Rakyat<br>
           Platform pemantauan fungsi paru<br>
           dan peak flow berbasis IoT
         </p>
         <div class="tmpl-sepisah" aria-hidden="true"></div>
       </div>
       <div class="tmpl-kanan">
-        <img src="${aman(ident.logoWide || '/breathesync-logo-wide.png')}"
-             alt="BreatheSync" class="tmpl-logo">
+        <img src="${aman(ident.logoWide || '/spiro-rakyat-logo-wide.png')}"
+             alt="Spiro Rakyat" class="tmpl-logo">
         <div class="tmpl-kotak">
           <span class="tmpl-kotak-label">Nama Pasien :</span>
           <span class="tmpl-kotak-nilai">${aman(p.name || '—')}</span>
@@ -3779,7 +3768,7 @@ function unduhPdf() {
   renderKakiLaporan(state.data);
   renderRingkasCetak(state.data);
   judulSebelumPdf = document.title;
-  document.title = `Laporan Smart Spirometry - ${state.data.session.patient.name}`;
+  document.title = `Laporan Spiro Rakyat - ${state.data.session.patient.name}`;
 
   // Hentikan polling sementara supaya isi laporan tidak berubah saat dicetak.
   timerSebelumPdf = state.timer;

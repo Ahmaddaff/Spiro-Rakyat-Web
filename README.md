@@ -1,4 +1,4 @@
-# Smart Spirometry Web v2
+# Spiro Rakyat — Smart Spirometry Web v2
 
 Dashboard web untuk sistem IoT spirometer (ESP8266) dengan **diagnosa otomatis berbasis AI** setelah sejumlah tiupan terpenuhi.
 
@@ -104,7 +104,7 @@ Hasil saat ini: **154 elemen teks, 0 gagal** di kedua tema.
 smart-spirometry-web/
 ├─ server.js                 # Express app + seluruh endpoint
 ├─ public/index.html         # Dashboard (single file, Tailwind + Chart.js)
-├─ public/logo-spirometry.png # Logo mark (latar transparan) + favicon
+├─ public/spiro-rakyat-mark.png # Logo mark (latar transparan) + favicon
 ├─ src/
 │  ├─ config.js              # Pembacaan .env & preset provider AI
 │  ├─ spirometry.js          # PEF prediksi, zona, IMT, GLI-2012, pola & bronkodilator
@@ -255,35 +255,35 @@ Kop dan kaki laporan memakai template *Cream Simple Modern Business Studio*:
 
 | Bagian | Isi |
 |---|---|
-| Judul | `DIAGNOSA` besar, warna aksen `#6C9285` |
+| Judul | `DIAGNOSA` besar, warna aksen `#1A3559` |
 | Subjudul | Smart Spirometry — platform pemantauan fungsi paru & peak flow berbasis IoT |
-| Kanan atas | Logo BreatheSync + kotak nama pasien (latar aksen, teks putih) |
+| Kanan atas | Logo Spiro Rakyat + kotak nama pasien (latar aksen, teks putih) |
 | Baris info | No. Sesi, Waktu Pemeriksaan, Perangkat, Jumlah Tiupan |
 | Isi | Hasil diagnosa AI lengkap (chip, inti hasil, seksi accordion) |
 | Kaki | *Terms and Conditions* di kiri, kontak di kanan |
 
-Palet warna: aksen `#6C9285`, latar krem `#FEFDF8`, teks `#24352F`, muted `#7C9189`.
+Palet warna: aksen `#1A3559`, latar klinis `#F7FAFD`, teks `#162F4E`, muted `#60758C`.
 
-Identitas resmi BreatheSync yang dipakai di laporan:
+Identitas resmi Spiro Rakyat yang dipakai di laporan:
 
 | Field | Nilai |
 |---|---|
-| Tim / institusi | BreatheSync |
+| Tim / institusi | Spiro Rakyat |
 | Produk | Smart Spirometry |
 | Telepon | +62895421169504 |
-| Email | breathesync@gmail.com |
+| Email | spiro.rakyat@gmail.com |
 | Website | profilesmartspirometry.vercel.app |
 | Afiliasi | Universitas Amikom Purwokerto |
-| Logo | `breathesync-logo-wide.png` |
+| Logo | `spiro-rakyat-logo-wide.png` |
 
 Nilai tersebut tersimpan di objek `IDENTITAS_LAPORAN` dalam `public/index.html`.
-Footer website menampilkan logo BreatheSync, nama produk, afiliasi, dan disclaimer medis.
+Footer website menampilkan logo Spiro Rakyat, nama produk, afiliasi, dan disclaimer medis.
 
 #### Catatan teknis
 
 - `@page` disetel ke **A4** dengan margin 14 mm; kop tampil di halaman pertama, kaki
   laporan di halaman terakhir.
-- Palet tema dipaksa ke versi ramah printer (`#6C9285` / krem) saat `@media print`,
+- Palet tema dipaksa ke versi ramah printer (`#1A3559` / klinis) saat `@media print`,
   sehingga hasil cetak tidak gelap walau dashboard sedang dalam mode gelap.
 - Kop dan kaki laporan disembunyikan di layar (`display: none`) dan hanya muncul saat
   mencetak — dashboard utama tetap bersih.
@@ -649,7 +649,7 @@ GCC gagal menemukan `bits/c++config.h` walaupun board sudah ter-install.
 Tampilan LCD I2C juga diperbarui dengan animasi yang lebih hidup dan jeda
 baca yang lebih lama:
 
-- **Splash:** judul “BreatheSync” diketik satu per satu, lalu bar penuh
+- **Splash:** judul “Spiro Rakyat” diketik satu per satu, lalu bar penuh
   terisi sebelum menampilkan “Smart Spirometry”.
 - **WiFi:** ikon petir/jantung bergantian dengan bar progres saat
   menghubungkan.

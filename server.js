@@ -14,6 +14,15 @@ const { predictPef, calibratePefFromSamples } = require('./src/spirometry');
 const app = express();
 app.use(cors());
 app.use(express.json({ limit: '256kb' }));
+
+// Landing page publik di /; dashboard tetap tersedia di /dashboard.
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'landing.html'));
+});
+app.get('/dashboard', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 /**
