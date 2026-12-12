@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Spiro Rakyat — Respiratory Health for All</title>
-  <meta name="description" content="Spiro Rakyat is a premium connected spirometry platform for accurate respiratory health monitoring.">
+  <title>Spiro Rakyat — Kesehatan Pernapasan untuk Semua</title>
+  <meta name="description" content="Spiro Rakyat adalah platform spirometri terhubung yang presisi untuk memantau kesehatan pernapasan.">
   <link rel="icon" type="image/png" href="/spiro-rakyat-mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -121,7 +121,7 @@
       background: radial-gradient(ellipse, rgba(0,180,216,.16), rgba(245,248,250,0) 70%);
     }
     .hero h1 { font-size: clamp(42px, 5vw, 66px); line-height: 1.06; font-weight: 800; margin: 0 0 22px; }
-    .hero h1 span { color: var(--green-deep); }
+    .hero h1 span { color: var(--green-deep); white-space: nowrap; }
     .hero-lead { font-size: 17px; color: var(--navy-soft); max-width: 520px; margin: 0 0 32px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
     .trust { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 34px; font-size: 12px; font-weight: 600; color: var(--navy-soft); }
@@ -211,12 +211,12 @@
 </head>
 <body>
 
-  <nav class="nav" aria-label="Main navigation">
+  <nav class="nav" aria-label="Navigasi utama">
     <div class="wrap nav-inner">
       <div class="nav-links">
-        <a href="#product">Product</a>
-        <a href="#how">How it Works</a>
-        <a href="#data">Insights</a>
+        <a href="#product">Produk</a>
+        <a href="#how">Cara Kerja</a>
+        <a href="#data">Wawasan</a>
       </div>
     </div>
   </nav>
@@ -225,26 +225,26 @@
     <div class="wrap hero-grid">
       <div class="hero-visual">
         <span class="halo" aria-hidden="true"></span>
-        <div id="device-3d" class="mx-auto w-full" aria-label="Interactive 3D mockup of the Spiro Rakyat spirometry device">
-          <img src="/spiro-device-real.png" alt="Spiro Rakyat spirometry device" class="device-3d-fallback" fetchpriority="high">
+        <div id="device-3d" class="mx-auto w-full" aria-label="Mockup 3D interaktif perangkat spirometri Spiro Rakyat">
+          <img src="/spiro-device-real.png" alt="Perangkat spirometri Spiro Rakyat" class="device-3d-fallback" fetchpriority="high">
           <canvas id="device-3d-canvas" aria-hidden="true"></canvas>
-          <span class="device-3d-hint">SERET UNTUK MEMUTAR</span>
+          <span class="device-3d-hint">GESER UNTUK MEMUTAR</span>
         </div>
       </div>
       <div>
-        <h1>Respiratory Health <span>for All</span></h1>
-        <p class="hero-lead">Precision lung-function measurement meets a calm, intelligent dashboard. Monitor every breath, understand every trend, and act earlier — anywhere care happens.</p>
+        <h1>Kesehatan Pernapasan <span>untuk Semua</span></h1>
+        <p class="hero-lead">Ukur fungsi paru dengan presisi dalam satu dasbor yang tenang dan cerdas. Pantau setiap napas, pahami setiap tren, dan ambil tindakan lebih awal — di mana pun layanan diberikan.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#cta">
-            Get a Demo
+            Minta Demo
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-ghost" href="/dashboard">Explore Dashboard</a>
+          <a class="btn btn-ghost" href="/dashboard">Jelajahi Dasbor</a>
         </div>
         <div class="trust">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>Clinical-grade accuracy</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M2 12h20"/></svg>Real-time insights</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Built for every clinic</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>Akurasi setara klinis</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M2 12h20"/></svg>Wawasan langsung</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Dirancang untuk setiap klinik</span>
         </div>
       </div>
     </div>
@@ -253,25 +253,25 @@
   <section class="section features" id="how">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow">Why Spiro Rakyat</div>
-        <h2>Advanced respiratory care, beautifully simplified.</h2>
-        <p>Hardware, analytics, and patient context working together in one calm, trustworthy workflow.</p>
+        <div class="eyebrow">Mengapa Spiro Rakyat</div>
+        <h2>Perawatan pernapasan canggih, dibuat sederhana.</h2>
+        <p>Perangkat, analitik, dan konteks pasien bekerja bersama dalam satu alur yang tenang dan tepercaya.</p>
       </div>
       <div class="cards">
         <article class="card">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v9"/><path d="M12 11c-2-3-8-2-8 4v3c0 3 3 5 6 3 2-1 2-4 2-6"/><path d="M12 11c2-3 8-2 8 4v3c0 3-3 5-6 3-2-1-2-4-2-6"/></svg></div>
-          <h3>Precision you can trust</h3>
-          <p>Validated spirometry algorithms turn every blow into clean, reliable FEV1, FVC, and PEF measurements.</p>
+          <h3>Presisi yang dapat dipercaya</h3>
+          <p>Algoritma spirometri tervalidasi mengubah setiap tiupan menjadi pengukuran FEV1, FVC, dan PEF yang bersih serta andal.</p>
         </article>
         <article class="card">
           <div class="icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
-          <h3>Live clinical context</h3>
-          <p>Age, height, and history are interpreted automatically, so the numbers always mean something.</p>
+          <h3>Konteks klinis langsung</h3>
+          <p>Usia, tinggi badan, dan riwayat diterjemahkan otomatis, sehingga setiap angka selalu punya makna.</p>
         </article>
         <article class="card">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10h8"/><path d="M8 14h5"/></svg></div>
-          <h3>Designed for daily use</h3>
-          <p>A premium, guided interface that helps patients and clinicians move from measurement to decision in seconds.</p>
+          <h3>Dirancang untuk penggunaan harian</h3>
+          <p>Antarmuka panduan yang premium membantu pasien dan tenaga kesehatan beralih dari pengukuran ke keputusan dalam hitungan detik.</p>
         </article>
       </div>
     </div>
@@ -280,25 +280,25 @@
   <section class="section data" id="data">
     <div class="wrap data-grid">
       <div class="data-copy">
-        <div class="eyebrow">Live data experience</div>
-        <h2>Every breath, clearly visualized.</h2>
-        <p>Smooth flow curves, precise numbers, and intelligent summaries — designed to make complex respiratory data feel effortless.</p>
+        <div class="eyebrow">Data langsung</div>
+        <h2>Setiap napas, divisualisasikan dengan jelas.</h2>
+        <p>Kurva aliran yang mulus, angka presisi, dan ringkasan cerdas — dirancang agar data pernapasan yang kompleks terasa sederhana.</p>
         <ul class="checks">
-          <li>Real-time peak flow and volume tracking</li>
-          <li>Automated severity and pattern recognition</li>
-          <li>Exportable, clinician-ready reports</li>
+          <li>Pelacakan aliran puncak dan volume secara langsung</li>
+          <li>Pengenalan pola dan tingkat keparahan otomatis</li>
+          <li>Laporan siap pakai untuk tenaga kesehatan</li>
         </ul>
       </div>
-      <div class="dashboard" aria-label="Respiratory data dashboard preview">
-        <div class="dash-top"><strong>Today's respiratory overview</strong><span>● Live session</span></div>
+      <div class="dashboard" aria-label="Pratinjau dasbor data pernapasan">
+        <div class="dash-top"><strong>Ringkasan pernapasan hari ini</strong><span>● Sesi langsung</span></div>
         <div class="metrics">
-          <div class="metric"><small>Breaths / min</small><b>15.8</b></div>
-          <div class="metric"><small>Peak flow</small><b>495<i>L/min</i></b></div>
+          <div class="metric"><small>Napas / menit</small><b>15,8</b></div>
+          <div class="metric"><small>Aliran puncak</small><b>495<i>L/menit</i></b></div>
           <div class="metric"><small>SpO₂</small><b>98<i>%</i></b></div>
         </div>
         <div class="wave">
-          <div class="wave-label"><span>Flow waveform</span><span>6.2 s</span></div>
-          <svg viewBox="0 0 520 130" role="img" aria-label="Smooth respiratory flow waveform">
+          <div class="wave-label"><span>Gelombang aliran</span><span>6,2 dtk</span></div>
+          <svg viewBox="0 0 520 130" role="img" aria-label="Gelombang aliran pernapasan yang mulus">
             <defs>
               <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#00B4D8" stop-opacity=".22"/>
@@ -318,11 +318,11 @@
   <section class="cta" id="cta">
     <div class="wrap cta-inner">
       <div>
-        <h2>Bring precision breathing care to everyone.</h2>
-        <p>See how Spiro Rakyat fits your clinic, research team, or respiratory program.</p>
+        <h2>Hadirkan perawatan pernapasan presisi untuk semua.</h2>
+        <p>Lihat bagaimana Spiro Rakyat sesuai untuk klinik, tim riset, atau program pernapasan Anda.</p>
       </div>
       <a class="btn btn-primary" href="mailto:spiro.rakyat@gmail.com?subject=Spiro%20Rakyat%20Demo">
-        Order / Get a Demo
+        Pesan / Minta Demo
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
       </a>
     </div>
@@ -331,7 +331,7 @@
   <footer>
     <div class="wrap footer-inner">
       <img src="/spiro-rakyat-logo-wide.png" alt="Spiro Rakyat">
-      <p>© 2026 Spiro Rakyat · Respiratory Health for All · <a href="/dashboard" style="color:var(--cyan);font-weight:600">Dashboard</a></p>
+      <p>© 2026 Spiro Rakyat · Kesehatan Pernapasan untuk Semua · <a href="/dashboard" style="color:var(--cyan);font-weight:600">Dasbor</a></p>
     </div>
   </footer>
 
@@ -346,19 +346,19 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.outputEncoding = THREE.sRGBEncoding;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.12;
+      renderer.toneMappingExposure = .95;
 
       var scene = new THREE.Scene(),
           camera = new THREE.PerspectiveCamera(34, 1, .1, 100);
       camera.position.set(0, .25, 6.4);
       camera.lookAt(0, 0, 0);
 
-      scene.add(new THREE.AmbientLight(0x9fc4d6, .48));
-      var key = new THREE.DirectionalLight(0xffffff, 1.9);
+      scene.add(new THREE.AmbientLight(0xbcd3e0, .38));
+      var key = new THREE.DirectionalLight(0xffffff, 1.15);
       key.position.set(3, 4, 5); scene.add(key);
-      var rim = new THREE.DirectionalLight(0x00B4D8, 1.35);
+      var rim = new THREE.DirectionalLight(0x00B4D8, .8);
       rim.position.set(-4, 1, -3); scene.add(rim);
-      var fill = new THREE.PointLight(0x2ECC71, .55, 12);
+      var fill = new THREE.PointLight(0x2ECC71, .3, 12);
       fill.position.set(-2, -2, 3); scene.add(fill);
 
       function roundedShape(w, h, r) {
@@ -379,26 +379,31 @@
       }
 
       var device = new THREE.Group(); scene.add(device);
+      var frame = extrude(roundedShape(3.62, 2.07, .24), .38,
+        new THREE.MeshStandardMaterial({ color: 0xd7dde4, metalness: .12, roughness: .58 }), .05);
+      frame.position.z = -.03; device.add(frame);
       var shell = extrude(roundedShape(3.5, 1.95, .22), .42,
-        new THREE.MeshStandardMaterial({ color: 0x12161d, metalness: .82, roughness: .28 }), .06);
+        new THREE.MeshStandardMaterial({ color: 0x1b1f25, metalness: .12, roughness: .72 }), .06);
       device.add(shell);
       var shellEdge = new THREE.LineSegments(
         new THREE.EdgesGeometry(shell.geometry, 28),
-        new THREE.LineBasicMaterial({ color: 0x00B4D8, transparent: true, opacity: .22 })
+        new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .18 })
       );
       device.add(shellEdge);
       var face = extrude(roundedShape(3.3, 1.75, .16), .035,
-        new THREE.MeshStandardMaterial({ color: 0x090d13, metalness: .55, roughness: .42 }), .02);
+        new THREE.MeshStandardMaterial({ color: 0x15191e, metalness: .1, roughness: .75 }), .02);
       face.position.z = .24; device.add(face);
 
       var lcdCanvas = document.createElement('canvas');
       lcdCanvas.width = 512; lcdCanvas.height = 220;
       var lc = lcdCanvas.getContext('2d');
-      lc.fillStyle = '#c6f135'; lc.fillRect(0, 0, 512, 220);
-      lc.fillStyle = '#1a2604'; lc.font = 'bold 42px JetBrains Mono, monospace';
-      lc.fillText('SIAP DITIUP', 28, 92);
+      lc.fillStyle = '#c9f23a'; lc.fillRect(0, 0, 512, 220);
+      lc.fillStyle = '#1a2604'; lc.font = 'bold 50px JetBrains Mono, monospace';
+      lc.fillText('Siap Ditiup...', 30, 96);
       lc.font = '500 34px JetBrains Mono, monospace'; lc.fillStyle = '#2d3b08';
-      lc.fillText('Flow : 0 L/m', 28, 158);
+      lc.fillText('Aliran : 0 L/m', 30, 156);
+      lc.strokeStyle = 'rgba(26,38,4,.32)'; lc.lineWidth = 4;
+      lc.strokeRect(12, 12, 488, 196);
       var lcdTex = new THREE.CanvasTexture(lcdCanvas);
       lcdTex.encoding = THREE.sRGBEncoding;
       var lcd = new THREE.Mesh(
@@ -406,11 +411,17 @@
         new THREE.MeshBasicMaterial({ map: lcdTex })
       );
       lcd.position.set(.55, .12, .278); device.add(lcd);
+      var screwMat = new THREE.MeshStandardMaterial({ color: 0x9aa4b0, metalness: .75, roughness: .3 });
+      [[-.42, .44], [1.52, .44], [-.42, -.2], [1.52, -.2]].forEach(function (p) {
+        var screw = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, .018, 12), screwMat);
+        screw.rotation.x = Math.PI / 2;
+        screw.position.set(p[0], p[1], .282); device.add(screw);
+      });
 
       var ledColors = [0x2ECC71, 0xF5B942, 0xF26D7D], ledMats = [];
       ledColors.forEach(function (c, i) {
         var m = new THREE.MeshStandardMaterial({
-          color: c, emissive: c, emissiveIntensity: i === 2 ? 1.05 : .32, roughness: .22
+          color: c, emissive: c, emissiveIntensity: i === 0 ? .5 : (i === 1 ? .18 : .12), roughness: .3
         });
         ledMats.push(m);
         var led = new THREE.Mesh(new THREE.SphereGeometry(.095, 24, 16), m);
@@ -430,9 +441,19 @@
       ]);
       var tube = new THREE.Mesh(
         new THREE.TubeGeometry(curve, 90, .075, 14, false),
-        new THREE.MeshStandardMaterial({ color: 0xb9c7d6, metalness: .1, roughness: .38 })
+        new THREE.MeshStandardMaterial({ color: 0xf2f5f7, metalness: .05, roughness: .5 })
       );
       device.add(tube);
+      var ribGeo = new THREE.TorusGeometry(.077, .012, 6, 14);
+      var ribMat = new THREE.MeshStandardMaterial({ color: 0xdfe7ee, roughness: .55 });
+      var forward = new THREE.Vector3(0, 0, 1);
+      for (var r = 1; r < 24; r++) {
+        var t = r / 24;
+        var rib = new THREE.Mesh(ribGeo, ribMat);
+        rib.position.copy(curve.getPointAt(t));
+        rib.quaternion.setFromUnitVectors(forward, curve.getTangentAt(t).normalize());
+        device.add(rib);
+      }
       var flowCurve = new THREE.CatmullRomCurve3(curve.points.map(function (p) {
         return new THREE.Vector3(p.x, p.y + .045, p.z + .05);
       }));
@@ -443,7 +464,7 @@
       device.add(flow);
       var mouth = new THREE.Mesh(
         new THREE.CylinderGeometry(.19, .22, .5, 20),
-        new THREE.MeshStandardMaterial({ color: 0xe8eef5, metalness: .1, roughness: .4 })
+        new THREE.MeshStandardMaterial({ color: 0x1d2229, metalness: .18, roughness: .48 })
       );
       mouth.rotation.z = Math.PI / 2.35;
       mouth.position.set(-2.6, .68, .46); device.add(mouth);
@@ -453,6 +474,18 @@
       );
       port.rotation.x = Math.PI / 2;
       port.position.set(1.55, -.02, .28); device.add(port);
+      [0x242a33, 0x3b4654, 0x00B4D8].forEach(function (c, i) {
+        var cable = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(1.58, .16 - i * .16, .18),
+          new THREE.Vector3(2.2, .28 - i * .2, .05),
+          new THREE.Vector3(2.85, .12 - i * .24, -.12),
+          new THREE.Vector3(3.35, .3 - i * .3, -.2)
+        ]);
+        device.add(new THREE.Mesh(
+          new THREE.TubeGeometry(cable, 40, .016, 6, false),
+          new THREE.MeshStandardMaterial({ color: c, roughness: .6 })
+        ));
+      });
 
       var base = new THREE.Mesh(
         new THREE.CircleGeometry(2.35, 64),
@@ -462,8 +495,8 @@
       base.position.y = -1.45; scene.add(base);
 
       device.rotation.set(.08, -.32, 0);
-      device.position.x = .35;
-      device.scale.setScalar(.95);
+      device.position.x = .12;
+      device.scale.setScalar(.92);
 
       var targetX = .08, targetY = -.32, swayPhase = 0,
           dragging = false, activePointer = null, lastX = 0, lastY = 0,
@@ -510,8 +543,8 @@
         device.rotation.x += (targetX - device.rotation.x) * .08;
         device.rotation.y += (yaw - device.rotation.y) * .08;
         pulse += .04;
-        ledMats[2].emissiveIntensity = .85 + Math.sin(pulse) * .28;
-        flow.material.opacity = .55 + Math.sin(pulse * .7) * .25;
+        ledMats[0].emissiveIntensity = .45 + Math.sin(pulse) * .15;
+        flow.material.opacity = .5 + Math.sin(pulse * .7) * .22;
         renderer.render(scene, camera);
       }
       stage.classList.add('webgl-ready');
