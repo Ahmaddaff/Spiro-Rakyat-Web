@@ -518,11 +518,16 @@ async function listSessions(limit = 20) {
 }
 
 async function getSpirorakyatDiagnosis(sessionId) {
-  return (
+  const own =
     store.spirorakyatDiagnoses
       .filter((d) => d.session_id === Number(sessionId))
-      .sort((a, b) => b.id - a.id)[0] || null
-  );
+      .sort((a, b) => b.id - a.id)[0] || null;
+  if (!own) return null;
+  const latestLog = store.logs
+    .filter((l) => l.session_id === Number(sessionId))
+    .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))[0];
+  if (latestLog && new Date(own.created_at) < new Date(latestLog.created_at)) return null;
+  return own;
 }
 
 async function saveSpirorakyatDiagnosis(sessionId, diagnosis) {
@@ -535,6 +540,9 @@ async function saveSpirorakyatDiagnosis(sessionId, diagnosis) {
     latency_ms: diagnosis && diagnosis.latencyMs ? diagnosis.latencyMs : 0,
     created_at: new Date(),
   };
+  store.spirorakyatDiagnoses = store.spirorakyatDiagnoses.filter(
+    (d) => d.session_id !== Number(sessionId)
+  );
   store.spirorakyatDiagnoses.push(saved);
   return saved;
 }

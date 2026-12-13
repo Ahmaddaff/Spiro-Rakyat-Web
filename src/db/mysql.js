@@ -752,10 +752,18 @@ async function listSessions(limit = 20) {
 }
 
 async function getSpirorakyatDiagnosis(sessionId) {
+  // Header langsung dari alat masuk lewat dashboard utama, jadi pembatalan
+  // di /api/data clone tidak selalu terpicu. Anggap diagnosa basi bila ada
+  // tiupan yang lebih baru di database bersama.
   const [rows] = await pool.query(
-    `SELECT provider, model, payload, latency_ms, created_at
-       FROM spirorakyat_diagnoses WHERE session_id = ? ORDER BY id DESC LIMIT 1`,
-    [sessionId]
+    `SELECT sd.provider, sd.model, sd.payload, sd.latency_ms, sd.created_at
+       FROM spirorakyat_diagnoses sd
+      WHERE sd.session_id = ?
+        AND sd.created_at >= COALESCE(
+          (SELECT MAX(created_at) FROM test_logs WHERE session_id = ?),
+          sd.created_at)
+      ORDER BY sd.id DESC LIMIT 1`,
+    [sessionId, sessionId]
   );
   if (!rows[0]) return null;
   let payload = null;
@@ -768,6 +776,7 @@ async function getSpirorakyatDiagnosis(sessionId) {
 }
 
 async function saveSpirorakyatDiagnosis(sessionId, diagnosis) {
+  await pool.query('DELETE FROM spirorakyat_diagnoses WHERE session_id = ?', [sessionId]);
   await pool.query(
     `INSERT INTO spirorakyat_diagnoses
       (session_id, provider, model, payload, latency_ms)
