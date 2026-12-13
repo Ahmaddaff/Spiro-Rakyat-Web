@@ -490,6 +490,7 @@ async function resetSession(sessionId) {
   if (!session) return null;
   store.logs = store.logs.filter((l) => l.session_id !== session.id);
   store.diagnoses = store.diagnoses.filter((d) => d.session_id !== session.id);
+  store.spirorakyatDiagnoses = store.spirorakyatDiagnoses.filter((d) => d.session_id !== session.id);
   session.pef_best = 0;
   session.pct_predicted = 0;
   session.zone = 'Menunggu';
@@ -538,6 +539,12 @@ async function saveSpirorakyatDiagnosis(sessionId, diagnosis) {
   return saved;
 }
 
+async function invalidateSpirorakyatDiagnosis(sessionId) {
+  store.spirorakyatDiagnoses = store.spirorakyatDiagnoses.filter(
+    (d) => d.session_id !== Number(sessionId)
+  );
+}
+
 module.exports = {
   init,
   health,
@@ -554,6 +561,7 @@ module.exports = {
   saveDiagnosis,
   getSpirorakyatDiagnosis,
   saveSpirorakyatDiagnosis,
+  invalidateSpirorakyatDiagnosis,
   syncPefSummary,
   findAccountByUsername,
   findAccountByToken,

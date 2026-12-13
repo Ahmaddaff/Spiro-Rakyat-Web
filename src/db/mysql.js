@@ -729,6 +729,7 @@ async function completeSession(sessionId) {
 async function resetSession(sessionId) {
   await pool.query('DELETE FROM test_logs WHERE session_id = ?', [sessionId]);
   await pool.query('DELETE FROM diagnoses WHERE session_id = ?', [sessionId]);
+  await pool.query('DELETE FROM spirorakyat_diagnoses WHERE session_id = ?', [sessionId]);
   await pool.query(
     `UPDATE sessions
         SET pef_best = 0, pct_predicted = 0, zone = 'Menunggu',
@@ -782,6 +783,10 @@ async function saveSpirorakyatDiagnosis(sessionId, diagnosis) {
   return getSpirorakyatDiagnosis(sessionId);
 }
 
+async function invalidateSpirorakyatDiagnosis(sessionId) {
+  await pool.query('DELETE FROM spirorakyat_diagnoses WHERE session_id = ?', [sessionId]);
+}
+
 module.exports = {
   init,
   health,
@@ -798,6 +803,7 @@ module.exports = {
   saveDiagnosis,
   getSpirorakyatDiagnosis,
   saveSpirorakyatDiagnosis,
+  invalidateSpirorakyatDiagnosis,
   setBlowPhase,
   syncPefSummary,
   findAccountByUsername,

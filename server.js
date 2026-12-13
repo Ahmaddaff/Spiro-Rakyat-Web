@@ -737,6 +737,7 @@ app.post('/api/data', async (req, res) => {
     // klinis yang masuk belakangan, misalnya tiupan keempat dari alat nyata.
     if (spirometry || result.attemptCount >= config.session.attemptsRequired) {
       await db.invalidateDiagnosis(sessionId);
+    await db.invalidateSpirorakyatDiagnosis(sessionId);
     }
 
     maybeTriggerDiagnosis(sessionId, result.attemptCount);
@@ -802,8 +803,12 @@ app.post('/api/session/:id/diagnose', async (req, res) => {
 
     // Analisa ulang manual harus memenangkan proses lama yang masih pending.
     await db.invalidateDiagnosis(req.params.id);
+    await db.invalidateSpirorakyatDiagnosis(req.params.id);
     const result = await runDiagnosis(req.params.id);
     if (!result) return fail(res, 502, 'Diagnosa gagal dijalankan.');
+    if (state.attempts.length >= config.session.attemptsRequired) {
+      await runSpirorakyatDiagnosis(req.params.id);
+    }
 
     res.json(await stateWithDevice(req.params.id));
   } catch (err) {
@@ -889,6 +894,7 @@ app.post('/api/simulate', async (req, res) => {
     // Sama seperti /api/data: tiupan simulasi baru membatalkan diagnosa lama
     // atau yang masih berjalan supaya laporan memakai data terakhir.
     await db.invalidateDiagnosis(sessionId);
+    await db.invalidateSpirorakyatDiagnosis(sessionId);
 
     maybeTriggerDiagnosis(sessionId, last ? last.attemptCount : 0);
 
