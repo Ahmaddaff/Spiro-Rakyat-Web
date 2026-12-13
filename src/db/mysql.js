@@ -136,6 +136,21 @@ async function init() {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
   `);
 
+  // Hasil AI khas Spiro Rakyat. Tabel terpisah dari `diagnoses` supaya
+  // dashboard utama yang memakai DB yang sama tidak tertimpa hasilnya.
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS spirorakyat_diagnoses (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      session_id INT NOT NULL,
+      provider VARCHAR(40) NULL,
+      model VARCHAR(80) NULL,
+      payload LONGTEXT NULL,
+      latency_ms INT NULL,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      INDEX idx_session (session_id)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  `);
+
   // Heartbeat perangkat: dipakai indikator ON/OFF di dashboard.
   await pool.query(`
     CREATE TABLE IF NOT EXISTS device_heartbeats (
@@ -482,13 +497,15 @@ async function getSessionState(id) {
     };
   });
 
+  const ownDiagnosis = await getSpirorakyatDiagnosis(id);
+
   const [diagRows] = await pool.query(
     'SELECT payload FROM diagnoses WHERE session_id = ? ORDER BY id DESC LIMIT 1',
     [id]
   );
 
-  let diagnosis = null;
-  if (diagRows[0] && diagRows[0].payload) {
+  let diagnosis = ownDiagnosis && ownDiagnosis.payload ? ownDiagnosis.payload : null;
+  if (!diagnosis && diagRows[0] && diagRows[0].payload) {
     try {
       diagnosis = JSON.parse(diagRows[0].payload);
     } catch {
@@ -542,9 +559,9 @@ async function getSessionState(id) {
         ? (() => { try { return JSON.parse(session.clinical_json); } catch { return null; } })()
         : null,
       status: session.status,
-      diagnosisStatus: session.diagnosis_status,
+      diagnosisStatus: ownDiagnosis ? 'ready' : session.diagnosis_status,
       diagnosisGeneration: Number(session.diagnosis_generation) || 0,
-      diagnosisError: session.diagnosis_error,
+      diagnosisError: ownDiagnosis ? null : session.diagnosis_error,
       createdAt: session.created_at,
 
       completedAt: session.completed_at,
@@ -733,6 +750,38 @@ async function listSessions(limit = 20) {
   return rows;
 }
 
+async function getSpirorakyatDiagnosis(sessionId) {
+  const [rows] = await pool.query(
+    `SELECT provider, model, payload, latency_ms, created_at
+       FROM spirorakyat_diagnoses WHERE session_id = ? ORDER BY id DESC LIMIT 1`,
+    [sessionId]
+  );
+  if (!rows[0]) return null;
+  let payload = null;
+  try {
+    payload = rows[0].payload ? JSON.parse(rows[0].payload) : null;
+  } catch {
+    payload = null;
+  }
+  return { ...rows[0], payload };
+}
+
+async function saveSpirorakyatDiagnosis(sessionId, diagnosis) {
+  await pool.query(
+    `INSERT INTO spirorakyat_diagnoses
+      (session_id, provider, model, payload, latency_ms)
+     VALUES (?, ?, ?, ?, ?)`,
+    [
+      sessionId,
+      diagnosis && diagnosis.provider ? diagnosis.provider : null,
+      diagnosis && diagnosis.model ? diagnosis.model : null,
+      JSON.stringify(diagnosis || {}),
+      diagnosis && diagnosis.latencyMs ? diagnosis.latencyMs : 0,
+    ]
+  );
+  return getSpirorakyatDiagnosis(sessionId);
+}
+
 module.exports = {
   init,
   health,
@@ -747,6 +796,8 @@ module.exports = {
   invalidateDiagnosis,
   setDiagnosisStatus,
   saveDiagnosis,
+  getSpirorakyatDiagnosis,
+  saveSpirorakyatDiagnosis,
   setBlowPhase,
   syncPefSummary,
   findAccountByUsername,

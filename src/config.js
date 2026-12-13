@@ -205,7 +205,7 @@ function resolveAI() {
     providerName =
       AUTO_DETECT_ORDER.find((name) =>
         firstKey(PROVIDER_PRESETS[name].keyVars).key
-      ) || 'rule';
+      ) || 'glm-intl';
   }
 
   return resolveProvider(providerName, { applyOverrides: true, applyModelOverride: true });
@@ -217,7 +217,7 @@ function resolveAI() {
  * Provider tanpa API key otomatis dilewati.
  */
 function resolveFallbacks(primary) {
-  const raw = (env.AI_FALLBACKS || 'minimax-nim,gemini').trim();
+  const raw = (env.AI_FALLBACKS || '').trim();
   if (!raw || raw.toLowerCase() === 'none' || raw.toLowerCase() === 'off') return [];
 
   const fallbackTimeout = Math.min(

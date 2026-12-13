@@ -353,6 +353,42 @@ async function runDiagnosis(sessionId) {
   }
 }
 
+// Diagnosa khas Spiro Rakyat. Disimpan di tabel sendiri supaya hasil AI
+// utama yang memakai DB yang sama tidak tertimpa. UI tidak diubah.
+const spiroDiagnosisRunning = new Set();
+
+async function runSpirorakyatDiagnosis(sessionId) {
+  if (spiroDiagnosisRunning.has(sessionId)) return null;
+  spiroDiagnosisRunning.add(sessionId);
+  try {
+    if (await db.getSpirorakyatDiagnosis(sessionId)) return null;
+
+    const state = await db.getSessionState(sessionId);
+    if (!state || state.attempts.length < config.session.attemptsRequired) return null;
+
+    const clinical = gabungkanKlinis(
+      state.session.clinical,
+      deviceClinicalFromAttempts(state)
+    );
+    const result = await diagnose({
+      patient: state.session.patient,
+      session: clinical ? { ...state.session, clinical } : state.session,
+      attempts: state.attempts,
+    });
+
+    await db.saveSpirorakyatDiagnosis(sessionId, result);
+    console.log(
+      `[Spiro Rakyat AI] sesi #${sessionId} -> ${result.severity} (${result.provider}, ${result.latencyMs} ms)`
+    );
+    return result;
+  } catch (err) {
+    console.error(`[Spiro Rakyat AI] sesi #${sessionId} error:`, err.message);
+    return null;
+  } finally {
+    spiroDiagnosisRunning.delete(sessionId);
+  }
+}
+
 /**
  * Setelah setiap sample masuk, cek apakah jumlah tiupan sudah memenuhi ambang.
  * Diagnosa dijalankan di latar belakang supaya respons ingest tetap cepat.
@@ -550,38 +586,15 @@ app.post('/api/device/heartbeat', async (req, res) => {
   }
 });
 
-const DEVICE_STATUS_FALLBACK_URL =
-  'https://smart-spirometry-web.vercel.app/api/device/status';
-
-async function fallbackDeviceStatus(deviceId) {
-  try {
-    const url = `${DEVICE_STATUS_FALLBACK_URL}?device_id=${encodeURIComponent(deviceId)}`;
-    const response = await fetch(url, { headers: { Accept: 'application/json' } });
-    if (!response.ok) return null;
-    const status = await response.json();
-    return status && status.online ? status : null;
-  } catch (err) {
-    console.error('fallbackDeviceStatus:', err.message);
-    return null;
-  }
-}
-
 app.get('/api/device/status', async (req, res) => {
   const deviceId = String(
     req.query.device_id || req.query.deviceId || 'SPIRO-01'
   ).trim().slice(0, 50);
   try {
-    let status = await db.getDeviceStatus(deviceId, config.device.onlineWindowMs);
-
-    // Spiro Rakyat memakai DB memory di Vercel: tiap instance serverless bisa
-    // punya lastSeen berbeda. Kalau instance ini tidak melihat heartbeat,
-    // ambil status dari backend lama yang memakai MySQL bersama.
-    if (!status.online && /spirorakyat/i.test(req.hostname || '')) {
-      const fallback = await fallbackDeviceStatus(deviceId);
-      if (fallback) status = { ...status, ...fallback, fromFallback: true };
-    }
-
-    res.json({ deviceId, ...status });
+    res.json({
+      deviceId,
+      ...(await db.getDeviceStatus(deviceId, config.device.onlineWindowMs)),
+    });
   } catch (err) {
     fail(res, 500, err.message);
   }
@@ -646,6 +659,12 @@ app.get('/api/session/:id/state', async (req, res) => {
     // Karena itu diagnosa juga dipastikan berjalan di request polling ini.
     if (needsDiagnosis(state)) {
       await runDiagnosis(req.params.id);
+    }
+
+    // Spiro Rakyat: diagnosa GLM tunggal otomatis untuk sesi yang sudah
+    // cukup tiupan, tanpa mengubah status sesi di DB bersama.
+    if (state.attempts.length >= config.session.attemptsRequired) {
+      await runSpirorakyatDiagnosis(req.params.id);
     }
 
     res.json(await stateWithDevice(req.params.id));

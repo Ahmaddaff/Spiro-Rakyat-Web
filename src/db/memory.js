@@ -25,9 +25,17 @@ const store = {
   sessions: [],
   logs: [],
   diagnoses: [],
+  spirorakyatDiagnoses: [],
   accounts: [],
   heartbeats: new Map(),
-  seq: { patient: 0, session: 0, log: 0, diagnosis: 0, account: 0 },
+  seq: {
+    patient: 0,
+    session: 0,
+    log: 0,
+    diagnosis: 0,
+    spirorakyatDiagnosis: 0,
+    account: 0,
+  },
 };
 
 function nextId(kind) {
@@ -320,7 +328,11 @@ async function getSessionState(id) {
       };
     });
 
-  const diagnosis = store.diagnoses
+  const ownDiagnosis = store.spirorakyatDiagnoses
+    .filter((d) => d.session_id === session.id)
+    .sort((a, b) => b.id - a.id)[0];
+
+  const diagnosis = ownDiagnosis || store.diagnoses
     .filter((d) => d.session_id === session.id)
     .sort((a, b) => b.id - a.id)[0];
 
@@ -358,8 +370,8 @@ async function getSessionState(id) {
       blowPhase: session.blow_phase === 'post' ? 'post' : 'pre',
       clinical: session.clinical ? clone(session.clinical) : null,
       status: session.status,
-      diagnosisStatus: session.diagnosis_status,
-      diagnosisError: session.diagnosis_error,
+      diagnosisStatus: ownDiagnosis ? 'ready' : session.diagnosis_status,
+      diagnosisError: ownDiagnosis ? null : session.diagnosis_error,
       diagnosisGeneration: session.diagnosis_generation || 0,
 
       createdAt: session.created_at,
@@ -504,6 +516,28 @@ async function listSessions(limit = 20) {
   );
 }
 
+async function getSpirorakyatDiagnosis(sessionId) {
+  return (
+    store.spirorakyatDiagnoses
+      .filter((d) => d.session_id === Number(sessionId))
+      .sort((a, b) => b.id - a.id)[0] || null
+  );
+}
+
+async function saveSpirorakyatDiagnosis(sessionId, diagnosis) {
+  const saved = {
+    id: nextId('spirorakyatDiagnosis'),
+    session_id: Number(sessionId),
+    provider: diagnosis && diagnosis.provider ? diagnosis.provider : null,
+    model: diagnosis && diagnosis.model ? diagnosis.model : null,
+    payload: clone(diagnosis || {}),
+    latency_ms: diagnosis && diagnosis.latencyMs ? diagnosis.latencyMs : 0,
+    created_at: new Date(),
+  };
+  store.spirorakyatDiagnoses.push(saved);
+  return saved;
+}
+
 module.exports = {
   init,
   health,
@@ -518,6 +552,8 @@ module.exports = {
   invalidateDiagnosis,
   setDiagnosisStatus,
   saveDiagnosis,
+  getSpirorakyatDiagnosis,
+  saveSpirorakyatDiagnosis,
   syncPefSummary,
   findAccountByUsername,
   findAccountByToken,
