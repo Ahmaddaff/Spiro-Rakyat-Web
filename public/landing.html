@@ -350,7 +350,7 @@
 
       var scene = new THREE.Scene(),
           camera = new THREE.PerspectiveCamera(34, 1, .1, 100);
-      camera.position.set(0, .25, 6.4);
+      camera.position.set(0, .25, 7.6);
       camera.lookAt(0, 0, 0);
 
       scene.add(new THREE.AmbientLight(0xbcd3e0, .38));
@@ -496,7 +496,7 @@
 
       device.rotation.set(.08, -.32, 0);
       device.position.x = .12;
-      device.scale.setScalar(.92);
+      device.scale.setScalar(.85);
 
       var targetX = .08, targetY = -.32, swayPhase = 0,
           dragging = false, activePointer = null, lastX = 0, lastY = 0,
