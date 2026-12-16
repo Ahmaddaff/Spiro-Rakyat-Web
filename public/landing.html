@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Spiro Rakyat — Kesehatan Pernapasan untuk Semua</title>
+  <title>Spiro Rakyat</title>
   <meta name="description" content="Spiro Rakyat adalah platform spirometri terhubung yang presisi untuk memantau kesehatan pernapasan.">
   <link rel="icon" type="image/png" href="/spiro-rakyat-mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,7 @@
       background: var(--white);
       color: var(--navy);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      -webkit-font-smoothing: antialiased;
+      -webkit-font-smoothing: auto; /* subpixel antialiasing: teks lebih tajam */
       line-height: 1.6;
     }
     h1, h2, h3, .brand-text { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; letter-spacing: -.025em; }
@@ -46,7 +46,6 @@
       font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
       color: var(--cyan); margin-bottom: 18px;
     }
-    .eyebrow::before { content: ''; width: 24px; height: 2px; background: var(--cyan); border-radius: 2px; }
 
     /* ── Navigation ─────────────────────────────────────────── */
     .nav {
@@ -109,7 +108,7 @@
       position: absolute; bottom: 6px; left: 50%;
       transform: translateX(-50%); z-index: 3;
       font-size: 10px; font-weight: 700; letter-spacing: .12em;
-      color: var(--navy-soft); white-space: nowrap; opacity: .85;
+      color: var(--navy-soft); white-space: nowrap; opacity: 1;
     }
     @keyframes deviceFloat {
       0%, 100% { transform: translateY(0); }
@@ -150,13 +149,13 @@
     .icon.green { background: rgba(46,204,113,.12); color: var(--green-deep); }
     .icon svg { width: 24px; height: 24px; }
     .card h3 { font-size: 19px; margin: 0 0 10px; }
-    .card p { margin: 0; color: var(--navy-soft); font-size: 14px; }
+    .card p { margin: 0; color: var(--navy-soft); font-size: 14px; text-align: justify; }
 
     /* ── Data section ───────────────────────────────────────── */
     .data { background: var(--mist); }
     .data-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 56px; align-items: center; }
     .data-copy h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; margin: 0 0 16px; }
-    .data-copy p { color: var(--navy-soft); margin-bottom: 22px; }
+    .data-copy p { color: var(--navy-soft); margin-bottom: 22px; text-align: justify; }
     .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; font-size: 14px; font-weight: 600; }
     .checks li { display: flex; align-items: center; gap: 11px; }
     .checks li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(46,204,113,.14); }
@@ -184,18 +183,31 @@
       box-shadow: var(--shadow);
     }
     .cta h2 { margin: 0 0 10px; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; }
-    .cta p { margin: 0; color: rgba(255,255,255,.78); max-width: 520px; }
+    .cta p { margin: 0; color: #FFFFFF; max-width: 520px; }
     .cta .btn { flex: none; }
-    footer { border-top: 1px solid var(--line); padding: 34px 0; background: var(--white); }
-    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-    .footer-inner img { width: 140px; }
-    .footer-inner p { margin: 0; font-size: 12px; color: var(--navy-soft); }
+    footer { border-top: 1px solid var(--line); padding: 48px 0 26px; background: linear-gradient(180deg, #FFFFFF 0%, var(--mist) 100%); }
+    .footer-inner { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 40px; align-items: start; }
+    .footer-inner img { width: 190px; max-width: 100%; }
+    .footer-inner p { margin: 0; font-size: 12px; color: var(--navy-soft); line-height: 1.7; }
+    .footer-brand p { margin-top: 14px; max-width: 320px; }
+    .footer-col h3 { margin: 2px 0 14px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); }
+    .footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .footer-col a { font-size: 13px; font-weight: 500; color: var(--navy-soft); transition: color .18s ease; }
+    .footer-col a:hover { color: var(--green-deep); }
+    .footer-bottom {
+      margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .footer-bottom p { font-size: 12px; color: var(--navy-soft); }
+    .footer-bottom a { color: var(--green-deep); font-weight: 700; }
 
     @media (max-width: 960px) {
       .nav-links { gap: 20px; font-size: 12px; }
       .hero-grid, .data-grid { grid-template-columns: 1fr; gap: 38px; }
       .cards { grid-template-columns: 1fr; }
       .cta-inner { flex-direction: column; align-items: flex-start; padding: 38px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
     }
     @media (max-width: 560px) {
       .section { padding: 68px 0; }
@@ -204,8 +216,32 @@
       .metrics { grid-template-columns: 1fr; }
       .hero-actions .btn { width: 100%; }
     }
+    /* ── Detail interaktif ──────────────────────────────────── */
+    .card { position: relative; overflow: hidden; }
+    .card::before {
+      content: ''; position: absolute; inset: -1px; border-radius: inherit;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(0,180,216,.10), transparent 62%);
+      opacity: 0; transition: opacity .28s ease; pointer-events: none;
+    }
+    .card:hover::before { opacity: 1; }
+    .card > * { position: relative; z-index: 1; }
+    .btn { will-change: transform; }
+    .wave path[stroke] { stroke-dasharray: var(--dash, 2400); stroke-dashoffset: var(--dash, 2400); }
+    .wave.gambar path[stroke] { animation: gambarGaris 1.6s ease forwards; }
+    .wave.gambar path[stroke]:nth-child(3) { animation-delay: .18s; }
+    @keyframes gambarGaris { to { stroke-dashoffset: 0; } }
+
+    /* ── Animasi muncul saat scroll ─────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.22,.8,.24,1); }
+    .reveal.tampil { opacity: 1; transform: none; }
+    .reveal-1 { transition-delay: .08s; }
+    .reveal-2 { transition-delay: .16s; }
+    .reveal-3 { transition-delay: .24s; }
     @media (prefers-reduced-motion: reduce) {
       .device-3d-fallback { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .card::before { display: none; }
+      .wave path[stroke] { stroke-dasharray: none; stroke-dashoffset: 0; animation: none !important; }
     }
   </style>
 </head>
@@ -223,7 +259,7 @@
 
   <header class="hero" id="product">
     <div class="wrap hero-grid">
-      <div class="hero-visual">
+      <div class="hero-visual reveal">
         <span class="halo" aria-hidden="true"></span>
         <div id="device-3d" class="mx-auto w-full" aria-label="Model 3D interaktif perangkat spirometri Spiro Rakyat">
           <img src="/spiro-device-real.png" alt="Alat spirometri Spiro Rakyat" class="device-3d-fallback" fetchpriority="high">
@@ -231,7 +267,7 @@
           <span class="device-3d-hint">TARIK UNTUK MEMUTAR</span>
         </div>
       </div>
-      <div>
+      <div class="reveal">
         <h1>Kesehatan Pernapasan <span>untuk Semua</span></h1>
         <p class="hero-lead">Ukur fungsi paru dengan presisi dalam satu dasbor yang tenang dan pintar. Pantau setiap napas, pahami setiap tren, dan ambil langkah lebih awal — di mana saja layanan dijalankan.</p>
         <div class="hero-actions">
@@ -252,23 +288,23 @@
 
   <section class="section features" id="how">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div class="eyebrow">Keunggulan Spiro Rakyat</div>
         <h2>Perawatan pernapasan canggih, jadi sederhana.</h2>
         <p>Perangkat, analitik, dan konteks pasien bekerja bersama dalam satu alur yang tenang dan dapat diandalkan.</p>
       </div>
       <div class="cards">
-        <article class="card">
+        <article class="card reveal reveal-1">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v9"/><path d="M12 11c-2-3-8-2-8 4v3c0 3 3 5 6 3 2-1 2-4 2-6"/><path d="M12 11c2-3 8-2 8 4v3c0 3-3 5-6 3-2-1-2-4-2-6"/></svg></div>
           <h3>Presisi yang dapat dipercaya</h3>
           <p>Algoritma spirometri yang tervalidasi mengubah setiap tiupan menjadi pengukuran FEV1, FVC, dan PEF yang bersih serta dapat diandalkan.</p>
         </article>
-        <article class="card">
+        <article class="card reveal reveal-2">
           <div class="icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
           <h3>Konteks klinis seketika</h3>
           <p>Usia, tinggi badan, dan riwayat dibaca otomatis, sehingga setiap angka selalu bermakna.</p>
         </article>
-        <article class="card">
+        <article class="card reveal reveal-3">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10h8"/><path d="M8 14h5"/></svg></div>
           <h3>Dirancang untuk penggunaan harian</h3>
           <p>Antarmuka berpandu yang rapi membantu pasien dan tenaga kesehatan beralih dari pengukuran ke keputusan dalam hitungan detik.</p>
@@ -279,7 +315,7 @@
 
   <section class="section data" id="data">
     <div class="wrap data-grid">
-      <div class="data-copy">
+      <div class="data-copy reveal">
         <div class="eyebrow">Data waktu nyata</div>
         <h2>Setiap napas, divisualisasikan dengan jelas.</h2>
         <p>Kurva aliran yang halus, angka presisi, dan ringkasan cerdas — dirancang agar data pernapasan yang kompleks terasa sederhana.</p>
@@ -289,15 +325,20 @@
           <li>Laporan siap pakai untuk tenaga medis</li>
         </ul>
       </div>
-      <div class="dashboard" aria-label="Pratinjau dasbor data pernapasan">
-        <div class="dash-top"><strong>Ikhtisar pernapasan hari ini</strong><span>● Sesi langsung</span></div>
+      <div class="dashboard reveal" aria-label="Pratinjau dasbor data pernapasan">
+        <div class="dash-top"><strong>Peak Flow (PEF)</strong><span>● 3 Tiupan</span></div>
         <div class="metrics">
-          <div class="metric"><small>Napas / menit</small><b>15,8</b></div>
-          <div class="metric"><small>Aliran puncak</small><b>495<i>L/menit</i></b></div>
-          <div class="metric"><small>SpO₂</small><b>98<i>%</i></b></div>
+          <div class="metric"><small>PEF terbaik</small><b>495<i>L/min</i></b></div>
+          <div class="metric"><small>Target prediksi</small><b>520<i>L/min</i></b></div>
+          <div class="metric"><small>Capaian</small><b>95<i>%</i></b></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin:0 0 18px;">
+          <span style="display:inline-block;width:9px;height:9px;border-radius:99px;background:#2ECC71;"></span>
+          <span style="font-size:12px;font-weight:700;color:var(--navy);">Zona Hijau · Normal</span>
+          <span style="margin-left:auto;font-size:11px;font-weight:600;color:var(--navy-soft);">≥80% target</span>
         </div>
         <div class="wave">
-          <div class="wave-label"><span>Kurva aliran</span><span>6,2 dtk</span></div>
+          <div class="wave-label"><span>Grafik PEF per Tiupan</span><span>3 tiupan</span></div>
           <svg viewBox="0 0 520 130" role="img" aria-label="Gelombang aliran pernapasan yang mulus">
             <defs>
               <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1">
@@ -316,7 +357,7 @@
   </section>
 
   <section class="cta" id="cta">
-    <div class="wrap cta-inner">
+    <div class="wrap cta-inner reveal">
       <div>
         <h2>Hadirkan perawatan pernapasan presisi untuk semua.</h2>
         <p>Lihat bagaimana Spiro Rakyat cocok untuk klinik, tim riset, atau program pernapasan Anda.</p>
@@ -329,13 +370,80 @@
   </section>
 
   <footer>
-    <div class="wrap footer-inner">
-      <img src="/spiro-rakyat-logo-wide.png" alt="Spiro Rakyat">
-      <p>© 2026 Spiro Rakyat · Kesehatan Pernapasan untuk Semua · <a href="/dashboard" style="color:var(--cyan);font-weight:600">Dasbor</a></p>
+    <div class="wrap footer-inner reveal">
+      <div class="footer-brand">
+        <img src="/spiro-rakyat-logo-wide.png" alt="Spiro Rakyat">
+        <p>Platform spirometri terhubung untuk memantau fungsi paru dan peak flow — presisi, kontekstual, dan mudah digunakan di klinik maupun program kesehatan pernapasan.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Jelajahi</h3>
+        <ul>
+          <li><a href="#product">Produk Kami</a></li>
+          <li><a href="#how">Cara Kerja</a></li>
+          <li><a href="#data">Wawasan</a></li>
+          <li><a href="/dashboard">Buka Dasbor</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Hubungi</h3>
+        <ul>
+          <li><a href="https://wa.me/62895421169504" target="_blank" rel="noopener noreferrer">WhatsApp · 0895421169504</a></li>
+          <li><a href="mailto:spiro.rakyat@gmail.com">spiro.rakyat@gmail.com</a></li>
+          <li><a href="#cta">Jadwalkan Demo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Spiro Rakyat. Seluruh hak dilindungi.</p>
+      <p>Sistem ini bukan pengganti diagnosis medis.</p>
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script>
+  // Munculkan elemen dengan halus saat masuk viewport (animasi scroll).
+  (function () {
+    var items = document.querySelectorAll('.reveal');
+    if (!items.length) return;
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('tampil'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('tampil');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { observer.observe(el); });
+
+    // Garis grafik tergambar saat area data terlihat.
+    var wave = document.querySelector('.wave');
+    if (wave) {
+      wave.querySelectorAll('path[stroke]').forEach(function (path) {
+        var len = Math.ceil(path.getTotalLength ? path.getTotalLength() : 2400);
+        path.style.setProperty('--dash', len);
+      });
+      var waveObserver = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          wave.classList.add('gambar');
+          waveObserver.disconnect();
+        }
+      }, { threshold: .3 });
+      waveObserver.observe(wave);
+    }
+
+    // Cahaya halus mengikuti kursor di kartu fitur.
+    document.querySelectorAll('.card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+        card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+      });
+    });
+  })();
+  </script>
   <script>
   (function () {
     var stage = document.getElementById('device-3d'),
