@@ -9,10 +9,12 @@ const isVercel = Boolean(env.VERCEL);
 // Vercel serverless memotong function pada 60 detik (vercel.json maxDuration).
 // Beri ruang untuk primary + dua cadangan sebelum function dihentikan.
 // Diagnosa penuh kadang memakan 23-25 detik pada GLM. Jatah utama
-// diperlebar supaya tidak terus-menerus aborted; cadangan dipangkas agar
-// total 38 + 3 x 6 = 56 detik masih di bawah batas 60 detik Vercel.
+// diperlebar supaya tidak terus-menerus aborted. Cap cadangan 20 detik:
+// MiniMax M3.1 Flash (reasoning) butuh >=6 detik bahkan untuk prompt
+// kecil, jadi 6 detik nyaris selalu aborted. Total 38 + 20 = 58 detik
+// masih di bawah batas 60 detik Vercel (dengan 1 cadangan).
 const PRIMARY_TIMEOUT_CAP = isVercel ? 38000 : 90000;
-const FALLBACK_TIMEOUT_CAP = isVercel ? 6000 : 30000;
+const FALLBACK_TIMEOUT_CAP = isVercel ? 20000 : 30000;
 
 function int(value, fallback) {
   const n = parseInt(value, 10);
