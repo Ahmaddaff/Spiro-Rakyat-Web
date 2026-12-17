@@ -88,7 +88,7 @@
       background: radial-gradient(circle, rgba(0,180,216,.10), transparent 68%);
       pointer-events: none;
     }
-    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 56px; }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 48px; }
     .hero-visual { position: relative; }
     #device-3d {
       position: relative; z-index: 2; width: 100%;
@@ -458,7 +458,7 @@
 
       var scene = new THREE.Scene(),
           camera = new THREE.PerspectiveCamera(34, 1, .1, 100);
-      camera.position.set(0, .25, 7.6);
+      camera.position.set(0, .25, 8.2);
       camera.lookAt(0, 0, 0);
 
       scene.add(new THREE.AmbientLight(0xbcd3e0, .38));
@@ -582,18 +582,7 @@
       );
       port.rotation.x = Math.PI / 2;
       port.position.set(1.55, -.02, .28); device.add(port);
-      [0x242a33, 0x3b4654, 0x00B4D8].forEach(function (c, i) {
-        var cable = new THREE.CatmullRomCurve3([
-          new THREE.Vector3(1.58, .16 - i * .16, .18),
-          new THREE.Vector3(2.2, .28 - i * .2, .05),
-          new THREE.Vector3(2.85, .12 - i * .24, -.12),
-          new THREE.Vector3(3.35, .3 - i * .3, -.2)
-        ]);
-        device.add(new THREE.Mesh(
-          new THREE.TubeGeometry(cable, 40, .016, 6, false),
-          new THREE.MeshStandardMaterial({ color: c, roughness: .6 })
-        ));
-      });
+      // Kabel dihapus total: yang tersisa hanya selang pernapasan (tube + flow + rib).
 
       var base = new THREE.Mesh(
         new THREE.CircleGeometry(2.35, 64),
@@ -603,8 +592,8 @@
       base.position.y = -1.45; scene.add(base);
 
       device.rotation.set(.08, -.32, 0);
-      device.position.x = .12;
-      device.scale.setScalar(.85);
+      device.position.x = .1;
+      device.scale.setScalar(.94);
 
       var targetX = .08, targetY = -.32, swayPhase = 0,
           dragging = false, activePointer = null, lastX = 0, lastY = 0,
