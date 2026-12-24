@@ -2,7 +2,7 @@
 
 **Project oleh Ahmad Dafanda Abdullah** — Web Developer & IoT Engineer (Smart Spirometry), Universitas Amikom Purwokerto.
 
-[Profil GitHub](https://github.com/Ahmaddaff) · [Website pribadi](https://aboutdafanda.vercel.app) · [Smart Spirometry](https://github.com/Ahmaddaff/smart-spirometry-web) · [Demo](https://smspiro.vercel.app)
+[Profil GitHub](https://github.com/Ahmaddaff) · [Website pribadi](https://aboutdafanda.vercel.app) · [Smart-Spirometry-Web](https://github.com/Ahmaddaff/Smart-Spirometry-Web)
 
 
 Dashboard web untuk sistem IoT spirometer (ESP8266) dengan **diagnosa otomatis berbasis AI** setelah sejumlah tiupan terpenuhi.
