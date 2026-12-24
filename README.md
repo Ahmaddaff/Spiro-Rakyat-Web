@@ -9,6 +9,21 @@ Dashboard web untuk sistem IoT spirometer (ESP8266) dengan **diagnosa otomatis b
 
 ---
 
+## Ringkasan Proyek (5W1H)
+
+| Aspek | Keterangan |
+|---|---|
+| **What (Apa)** | Varian dashboard web Smart Spirometry v2 yang membawa skrining kesehatan pernapasan berbasis IoT ESP8266 ke segmen lebih luas dengan multi-pasien, akun pasien, dan diagnosa AI otomatis. |
+| **Why (Kenapa)** | Memperluas jangkauan skrining paru indikatif ke masyarakat/'rakyat' dengan antarmuka yang sama lengkapnya namun tetap ringan diakses lewat web, tanpa perlu alat mahal. |
+| **Who (Siapa)** | Ahmad Dafanda Abdullah (Universitas Amikom Purwokerto) untuk pasien dan layanan skrining paru komunitas; hasil indikatif, bukan diagnosis medis. |
+| **When (Kapan)** | Dibuat 12 Desember 2026 sebagai cabang/fork fitur dari Smart-Spirometry-Web. |
+| **Where (Di mana)** | Universitas Amikom Purwokerto; struktur menyerupai Smart-Spirometry-Web (server.js, public/, src/, vercel.json). |
+| **How (Bagaimana / Mekanisme)** | Firmware ESP8266 mengirim tiupan lewat `POST /api/data` ke server Express; server mengelompokkan tiupan, menghitung PEF prediksi & zona klinis, lalu menjalankan diagnosa AI otomatis setelah sejumlah tiupan terpenuhi (fallback aturan klinis bila AI tidak tersedia). Dashboard real-time menampilkan grafik, kartu diagnosa, dan laporan PDF, dengan dukungan akun pasien, tema gelap/terang, serta uji tiupan virtual melalui https://breathesync-uji-tiup.vercel.app. |
+
+**Status hosting:** belum ada link live yang terverifikasi.
+
+---
+
 ## Fitur Utama
 
 | Fitur | Keterangan |
